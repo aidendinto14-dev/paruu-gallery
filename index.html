@@ -254,9 +254,13 @@
         <!-- THE GRID CONTAINER -->
         <div class="gallery">
             
-            <!-- VIDEO 1 -->
+                  <!-- THE GRID CONTAINER -->
+        <div class="gallery">
+            
+            <!-- VIDEO 1 (Your 10MB compressed video) -->
             <div class="gallery-item" data-aos="fade-up">
-                <video controls playsinline preload="metadata">
+                <!-- Changed preload to auto so the thumbnail shows -->
+                <video preload="auto" controls playsinline>
                     <source src="videos/video1.mp4" type="video/mp4">
                 </video>
                 <div class="caption">Our special video moment.</div>
@@ -264,19 +268,38 @@
 
             <!-- VIDEO 2 -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
-                <video controls playsinline preload="metadata">
+                <video preload="auto" controls playsinline>
                     <source src="videos/video2.mp4" type="video/mp4">
                 </video>
                 <div class="caption">Another beautiful day.</div>
             </div>
 
             <!-- VIDEO 3 -->
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
-                <video controls playsinline preload="metadata">
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                <video preload="auto" controls playsinline>
                     <source src="videos/video3.mp4" type="video/mp4">
                 </video>
-                <div class="caption">Another beautiful day.</div>
+                <div class="caption">Just us.</div>
             </div>
+
+            <!-- PHOTOS -->
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo1.jpg" alt="Memory">
+                <div class="caption">The peace I find with you.</div>
+            </div>
+            
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                <img src="photos/photo2.jpg" alt="Memory">
+                <div class="caption">Watching you win District First.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                <img src="photos/photo3.jpg" alt="Memory">
+                <div class="caption">Holding your hand.</div>
+            </div>
+
+        </div>
+        <!-- END OF GRID CONTAINER -->
 
             <!-- PHOTOS ADDED BACK IN -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
