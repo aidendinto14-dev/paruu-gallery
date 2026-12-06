@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paruu & Aiden | Cinematic</title>
+    <title>Aiden & Paruu | Cinematic</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,82 @@
             overflow-x: hidden;
         }
 
+        /* --- LOCK SCREEN STYLES --- */
+        .lock-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: var(--bg-color);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .lock-screen.hidden {
+            opacity: 0; visibility: hidden; pointer-events: none;
+        }
+
+        .lock-box {
+            text-align: center;
+            padding: 40px;
+            border-radius: 12px;
+            background: rgba(26, 24, 29, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(207, 166, 112, 0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .lock-box h2 {
+            font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent-gold); margin-bottom: 10px;
+        }
+
+        .lock-box p {
+            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 30px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .password-input {
+            background: transparent;
+            border: none; border-bottom: 2px solid var(--accent-rose);
+            color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 1.2rem;
+            padding: 10px 40px 10px 10px;
+            width: 250px; text-align: center;
+            outline: none; letter-spacing: 2px;
+            transition: border-color 0.3s ease;
+        }
+
+        .password-input:focus { border-bottom-color: var(--accent-gold); }
+
+        .submit-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .submit-btn:hover { color: var(--text-main); }
+
+        .error-msg {
+            color: #ff6b6b; font-size: 0.85rem; margin-top: 15px; height: 20px; opacity: 0; transition: opacity 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.5s ease-in-out; border-bottom-color: #ff6b6b !important; }
+
+        /* --- MAIN WEBSITE STYLES --- */
         .cursor-glow {
             position: fixed; top: 0; left: 0; width: 300px; height: 300px;
             background: radial-gradient(circle, rgba(212, 142, 142, 0.08) 0%, rgba(15,14,17,0) 70%);
@@ -64,6 +140,71 @@
         .mouse { width: 20px; height: 32px; border: 1px solid var(--text-muted); border-radius: 10px; position: relative; }
         .mouse::before { content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 2px; height: 6px; background: var(--text-muted); border-radius: 2px; animation: scrollWheel 2s ease infinite; }
 
+        /* --- FAITH / LOVE STORY SECTION --- */
+        .interfaith-section {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(circle at center, #1a181d 0%, #0f0e11 100%);
+            border-top: 1px solid rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faith-symbols {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+        }
+
+        .faith-symbols::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px; height: 150px;
+            background: radial-gradient(ellipse, rgba(207, 166, 112, 0.15) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .faith-symbols span {
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 20px rgba(207, 166, 112, 0.4);
+            animation: float 5s ease-in-out infinite;
+        }
+        .faith-symbols span:nth-child(2) { animation-delay: 1s; }
+
+        .interfaith-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .interfaith-section p {
+            max-width: 650px;
+            margin: 0 auto 20px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .interfaith-section .highlight {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--accent-rose);
+            margin-top: 30px;
+        }
+
+        /* --- Gallery Section --- */
         .gallery-container { max-width: 1200px; margin: 0 auto; padding: 100px 20px; }
         
         .gallery-header { display: flex; justify-content: center; align-items: center; margin-bottom: 60px; flex-wrap: wrap; gap: 20px; }
@@ -111,18 +252,34 @@
         @keyframes scrollWheel { 0% { opacity: 1; transform: translateX(-50%) translateY(0); } 100% { opacity: 0; transform: translateX(-50%) translateY(10px); } }
 
         @media (max-width: 900px) { 
-            .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 300px; } 
+            .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 350px; } 
             .hero h1 { font-size: 3.5rem; } 
         }
         @media (max-width: 600px) {
-            .gallery { grid-template-columns: 1fr; grid-auto-rows: 400px; }
+            .gallery { grid-template-columns: 1fr; grid-auto-rows: 500px; }
             .hero h1 { font-size: 2.8rem; }
             .section-title { font-size: 2.2rem; }
+            .interfaith-section h3 { font-size: 2rem; }
             .cursor-glow { display: none; } * { cursor: auto; }
         }
     </style>
 </head>
 <body>
+
+    <!-- PASSWORD LOCK SCREEN -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-box">
+            <h2>Private Gallery</h2>
+            <p>Enter the secret word to view our moments.</p>
+            
+            <div class="input-wrapper">
+                <input type="password" id="passwordInput" class="password-input" placeholder="••••••••" autocomplete="off">
+                <button id="submitBtn" class="submit-btn">➔</button>
+            </div>
+            
+            <div class="error-msg" id="errorMsg">Incorrect password. Try again.</div>
+        </div>
+    </div>
 
     <div class="cursor-glow"></div>
 
@@ -143,6 +300,24 @@
         </div>
     </header>
 
+    <!-- INTERFAITH LOVE STORY SECTION -->
+    <section class="interfaith-section">
+        <div class="faith-symbols" data-aos="zoom-in">
+            <span>✝</span>
+            <span>🕉</span>
+        </div>
+        <h3 data-aos="fade-up">Two Hearts, Two Faiths, One Peace</h3>
+        <p data-aos="fade-up" data-aos-delay="100">
+            We come from different paths, guided by different prayers, but we meet at the same destination: a place of deep respect, mental peace, and unconditional comfort. 
+        </p>
+        <p data-aos="fade-up" data-aos-delay="200">
+            Our bond is a testament that love doesn't ask us to change our roots; it asks us to hold hands and grow together. Whether it is a silent prayer or a sacred ritual, we find the divine in the quiet moments we share.
+        </p>
+        <div class="highlight" data-aos="fade-up" data-aos-delay="300">
+            "In your peace, I find my God."
+        </div>
+    </section>
+
     <main class="gallery-container">
         <div class="gallery-header" data-aos="fade-up">
             <h2 class="section-title">Our <span>Moments</span></h2>
@@ -150,16 +325,14 @@
         
         <div class="gallery">
             
-            <!-- VIDEO 1: Added #t=0.1 to force the thumbnail -->
+            <!-- VIDEOS -->
             <div class="gallery-item" data-aos="fade-up">
                 <video preload="metadata" controls playsinline>
-                    <!-- Add #t=0.1 to the end of the video file -->
                     <source src="videos/video4.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Our special video moment.</div>
             </div>
 
-            <!-- VIDEO 2: Added #t=0.1 -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
                 <video preload="metadata" controls playsinline>
                     <source src="videos/video2.mp4#t=0.1" type="video/mp4">
@@ -167,7 +340,6 @@
                 <div class="caption">Another beautiful day.</div>
             </div>
 
-            <!-- VIDEO 3: Added #t=0.1 -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
                 <video preload="metadata" controls playsinline>
                     <source src="videos/video3.mp4#t=0.1" type="video/mp4">
@@ -175,26 +347,96 @@
                 <div class="caption">Just us.</div>
             </div>
 
-            <!-- PHOTOS -->
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                <video preload="metadata" controls playsinline>
+                    <source src="videos/video5.mp4#t=0.1" type="video/mp4">
+                </video>
+                <div class="caption">Just us.</div>
+            </div>
+
+            <!-- PHOTOS 1 - 16 -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
-                <img src="photos/photo1.jpg" alt="Memory">
+                <img src="photos/photo1.jpeg" alt="Memory">
                 <div class="caption">The peace I find with you.</div>
             </div>
             
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
-                <img src="photos/photo2.jpg" alt="Memory">
+                <img src="photos/photo2.jpeg" alt="Memory">
                 <div class="caption">Watching you win District First.</div>
             </div>
 
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
-                <img src="photos/photo3.jpg" alt="Memory">
+                <img src="photos/photo3.jpeg" alt="Memory">
                 <div class="caption">Holding your hand.</div>
             </div>
 
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
-                <img src="photos/photo4.jpg" alt="Memory">
+                <img src="photos/photo4.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo5.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo6.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo7.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo8.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo9.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo10.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo11.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo12.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo13.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo14.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo15.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo16.jpeg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+
+            <!-- SPACE FOR PHOTOS 17 TO 30 -->
+            <!-- Copy and paste the block below to add more! -->
 
         </div>
     </main>
@@ -214,6 +456,53 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <script>
+        // --- PASSWORD LOGIC ---
+        const correctPassword = "aidenparu";
+        const lockScreen = document.getElementById("lockScreen");
+        const passwordInput = document.getElementById("passwordInput");
+        const errorMsg = document.getElementById("errorMsg");
+        const submitBtn = document.getElementById("submitBtn");
+
+        function checkPassword() {
+            if (passwordInput.value === correctPassword) {
+                // Unlock the site
+                lockScreen.classList.add("hidden");
+                setTimeout(() => { AOS.refresh(); }, 500); // Refresh animations
+            } else {
+                // Wrong password
+                errorMsg.style.opacity = "1";
+                passwordInput.classList.add("shake");
+                passwordInput.value = ""; 
+                
+                setTimeout(() => {
+                    passwordInput.classList.remove("shake");
+                }, 500);
+            }
+        }
+
+        // Check on PC Enter key
+        passwordInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        // Check on Mobile/PC button click
+        submitBtn.addEventListener("click", function(event) {
+            event.preventDefault();
+            checkPassword();
+        });
+
+        // Hide error when typing
+        passwordInput.addEventListener("input", function() {
+            errorMsg.style.opacity = "0";
+        });
+
+        // --- MAIN WEBSITE LOGIC ---
+        window.onbeforeunload = function () {
+            window.scrollTo(0, 0);
+        };
+
         AOS.init({ duration: 1000, once: true, offset: 100 });
         
         const cursorGlow = document.querySelector('.cursor-glow');
