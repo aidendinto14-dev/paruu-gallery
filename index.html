@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paruu & Aiden | Cinematic</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0f0e11;
+            --text-main: #f4f0ec;
+            --text-muted: #a09d9a;
+            --accent-rose: #d48e8e;
+            --accent-gold: #cfa670;
+            --card-bg: #1a181d;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; cursor: none; }
+
+        /* Fix cursor for input fields so you can click and see the text cursor */
+        input, button { cursor: text !important; }
+        button { cursor: pointer !important; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- LOCK SCREEN STYLES --- */
+        .lock-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: var(--bg-color);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .lock-screen.hidden {
+            opacity: 0; visibility: hidden; pointer-events: none;
+        }
+
+        .lock-box {
+            text-align: center;
+            padding: 40px;
+            border-radius: 12px;
+            background: rgba(26, 24, 29, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(207, 166, 112, 0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .lock-box h2 {
+            font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent-gold); margin-bottom: 10px;
+        }
+
+        .lock-box p {
+            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 30px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .password-input {
+            background: transparent;
+            border: none; border-bottom: 2px solid var(--accent-rose);
+            color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 1.2rem;
+            padding: 10px 40px 10px 10px; /* Space on right for the button */
+            width: 250px; text-align: center;
+            outline: none; letter-spacing: 2px;
+            transition: border-color 0.3s ease;
+        }
+
+        .password-input:focus { border-bottom-color: var(--accent-gold); }
+
+        /* Mobile-friendly submit button inside the input */
+        .submit-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .submit-btn:hover { color: var(--text-main); }
+
+        .error-msg {
+            color: #ff6b6b; font-size: 0.85rem; margin-top: 15px; height: 20px; opacity: 0; transition: opacity 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.5s ease-in-out; border-bottom-color: #ff6b6b !important; }
+
+        /* --- MAIN WEBSITE STYLES --- */
+        .cursor-glow {
+            position: fixed; top: 0; left: 0; width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(212, 142, 142, 0.08) 0%, rgba(15,14,17,0) 70%);
+            border-radius: 50%; pointer-events: none;
+            transform: translate(-50%, -50%); z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative; padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 400; margin-bottom: 20px;
+            opacity: 0; animation: fadeUp 1.5s ease forwards 0.5s;
+        }
+
+        .hero h1 span { color: var(--accent-gold); font-style: italic; }
+
+        .typewriter-container { height: 40px; margin-bottom: 40px; opacity: 0; animation: fadeUp 1.5s ease forwards 1s; }
+        .typewriter { font-size: 1.2rem; color: var(--accent-rose); font-weight: 300; border-right: 2px solid var(--accent-rose); padding-right: 5px; animation: blink 1s step-end infinite; }
+
+        .floating-ornament { position: absolute; color: var(--accent-gold); opacity: 0.3; font-size: 1.5rem; animation: float 6s ease-in-out infinite; }
+        .ornament-1 { top: 30%; left: 20%; }
+        .ornament-2 { top: 70%; right: 20%; animation-delay: 2s; }
+        .ornament-3 { top: 20%; right: 30%; animation-delay: 4s; }
+
+        .scroll-indicator { position: absolute; bottom: 40px; display: flex; flex-direction: column; align-items: center; opacity: 0; animation: fadeUp 1.5s ease forwards 2s; }
+        .scroll-indicator span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 10px; }
+        .mouse { width: 20px; height: 32px; border: 1px solid var(--text-muted); border-radius: 10px; position: relative; }
+        .mouse::before { content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 2px; height: 6px; background: var(--text-muted); border-radius: 2px; animation: scrollWheel 2s ease infinite; }
+
+        .gallery-container { max-width: 1200px; margin: 0 auto; padding: 100px 20px; }
+        
+        .gallery-header { display: flex; justify-content: center; align-items: center; margin-bottom: 60px; flex-wrap: wrap; gap: 20px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--text-main); text-align: center; }
+        .section-title span { color: var(--accent-rose); font-style: italic; }
+
+        .gallery { 
+            display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 350px; gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 12px; overflow: hidden; position: relative; background-color: var(--card-bg);
+            width: 100%; height: 100%;
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            position: absolute; top: 0; left: 0;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+            filter: grayscale(30%) brightness(0.8);
+        }
+
+        .gallery-item:hover img, .gallery-item:hover video { transform: scale(1.05); filter: grayscale(0%) brightness(1); }
+
+        .video-icon {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: rgba(255,255,255,0.7); width: 50px; height: 50px;
+            pointer-events: none; transition: opacity 0.3s ease; z-index: 10;
+        }
+        .gallery-item:hover .video-icon { opacity: 0; }
+
+        .caption {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px 20px;
+            background: linear-gradient(to top, rgba(15,14,17,0.9), transparent);
+            font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem;
+            color: var(--text-main); transform: translateY(100%); opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease; z-index: 20;
+        }
+        .gallery-item:hover .caption { transform: translateY(0); opacity: 1; }
+
+        .emotional-core { padding: 150px 20px; text-align: center; background: radial-gradient(circle at center, #1a181d 0%, #0f0e11 100%); }
+        .emotional-core h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--accent-gold); margin-bottom: 40px; }
+        .emotional-core p { max-width: 600px; margin: 0 auto 20px; font-size: 1.1rem; color: var(--text-muted); font-weight: 300; }
+        .emotional-core .highlight { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; color: var(--accent-rose); margin-top: 40px; }
+
+        .footer { text-align: center; padding: 40px; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); }
+        .heart { color: var(--accent-rose); }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes blink { 50% { border-color: transparent; } }
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(10deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @keyframes scrollWheel { 0% { opacity: 1; transform: translateX(-50%) translateY(0); } 100% { opacity: 0; transform: translateX(-50%) translateY(10px); } }
+
+        @media (max-width: 900px) { 
+            .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 300px; } 
+            .hero h1 { font-size: 3.5rem; } 
+        }
+        @media (max-width: 600px) {
+            .gallery { grid-template-columns: 1fr; grid-auto-rows: 400px; }
+            .hero h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .cursor-glow { display: none; } * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOCK SCREEN -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-box">
+            <h2>Private Gallery</h2>
+            <p>Enter the secret word to view our moments.</p>
+            
+            <div class="input-wrapper">
+                <input type="password" id="passwordInput" class="password-input" placeholder="••••••••" autocomplete="off">
+                <!-- Added button for mobile users -->
+                <button id="submitBtn" class="submit-btn">➔</button>
+            </div>
+            
+            <div class="error-msg" id="errorMsg">Incorrect password. Try again.</div>
+        </div>
+    </div>
+
+    <div class="cursor-glow"></div>
+
+    <header class="hero">
+        <div class="floating-ornament ornament-1">✦</div>
+        <div class="floating-ornament ornament-2">✧</div>
+        <div class="floating-ornament ornament-3">✦</div>
+
+        <h1>Paruu <span>&</span> Aiden</h1>
+        
+        <div class="typewriter-container">
+            <span class="typewriter" id="typewriter"></span>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="mouse"></div>
+        </div>
+    </header>
+
+    <main class="gallery-container">
+        <div class="gallery-header" data-aos="fade-up">
+            <h2 class="section-title">Our <span>Moments</span></h2>
+        </div>
+        
+        <!-- THE GRID CONTAINER -->
+        <div class="gallery">
+            
+            <!-- VIDEO 1 -->
+            <div class="gallery-item" data-aos="fade-up">
+                <video controls playsinline preload="metadata">
+                    <source src="videos/video1.mp4" type="video/mp4">
+                </video>
+                <div class="caption">Our special video moment.</div>
+            </div>
+
+            <!-- VIDEO 2 -->
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                <video controls playsinline preload="metadata">
+                    <source src="videos/video2.mp4" type="video/mp4">
+                </video>
+                <div class="caption">Another beautiful day.</div>
+            </div>
+
+            <!-- VIDEO 3 -->
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                <video controls playsinline preload="metadata">
+                    <source src="videos/video3.mp4" type="video/mp4">
+                </video>
+                <div class="caption">Another beautiful day.</div>
+            </div>
+
+            <!-- PHOTOS ADDED BACK IN -->
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                <img src="photos/photo1.jpg" alt="Memory">
+                <div class="caption">The peace I find with you.</div>
+            </div>
+            
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="photos/photo2.jpg" alt="Memory">
+                <div class="caption">Watching you win District First.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                <img src="photos/photo3.jpg" alt="Memory">
+                <div class="caption">Holding your hand.</div>
+            </div>
+
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                <img src="photos/photo4.jpg" alt="Memory">
+                <div class="caption">Our quiet sit-out conversations.</div>
+            </div>
+            
+            <!-- Add more photos or videos here by copying the blocks above -->
+
+        </div>
+        <!-- END OF GRID CONTAINER -->
+    </main>
+
+    <section class="emotional-core">
+        <h2 data-aos="fade-up">Divinely Guided</h2>
+        <p data-aos="fade-up" data-aos-delay="100">This isn't just about the physical moments. It's about the mental peace, the deep comfort, and the calm that washes over me just by seeing your face on a video call.</p>
+        <div class="highlight" data-aos="zoom-in" data-aos-delay="300">
+            "You are my favorite feeling, Paruu."
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Built with <span class="heart">♥</span> by Aiden, for Krishnanjaliii.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // --- PASSWORD LOGIC ---
+        const correctPassword = "aidenparu";
+        const lockScreen = document.getElementById("lockScreen");
+        const passwordInput = document.getElementById("passwordInput");
+        const errorMsg = document.getElementById("errorMsg");
+        const submitBtn = document.getElementById("submitBtn");
+
+        function checkPassword() {
+            if (passwordInput.value === correctPassword) {
+                // Unlock!
+                lockScreen.classList.add("hidden");
+                setTimeout(() => { AOS.refresh(); }, 500);
+            } else {
+                // Wrong password
+                errorMsg.style.opacity = "1";
+                passwordInput.classList.add("shake");
+                passwordInput.value = "";
+                
+                setTimeout(() => {
+                    passwordInput.classList.remove("shake");
+                }, 500);
+            }
+        }
+
+        // Check password on Enter key (PC)
+        passwordInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        // Check password on Button click (Mobile & PC)
+        submitBtn.addEventListener("click", function(event) {
+            event.preventDefault(); // Prevent page reload
+            checkPassword();
+        });
+
+        // Hide error message when they start typing again
+        passwordInput.addEventListener("input", function() {
+            errorMsg.style.opacity = "0";
+        });
+
+        // --- MAIN WEBSITE LOGIC ---
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+        
+        const cursorGlow = document.querySelector('.cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        const text = "A collection of calm moments, shared milestones, and quiet support.";
+        const typewriterElement = document.getElementById('typewriter');
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                typewriterElement.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        
+        setTimeout(typeWriter, 1500);
+    </script>
+</body>
+</html>
