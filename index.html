@@ -34,82 +34,6 @@
             overflow-x: hidden;
         }
 
-        /* --- LOCK SCREEN STYLES --- */
-        .lock-screen {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background-color: var(--bg-color);
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            z-index: 10000;
-            transition: opacity 1s ease, visibility 1s ease;
-        }
-
-        .lock-screen.hidden {
-            opacity: 0; visibility: hidden; pointer-events: none;
-        }
-
-        .lock-box {
-            text-align: center;
-            padding: 40px;
-            border-radius: 12px;
-            background: rgba(26, 24, 29, 0.5);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(207, 166, 112, 0.2);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            position: relative;
-        }
-
-        .lock-box h2 {
-            font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent-gold); margin-bottom: 10px;
-        }
-
-        .lock-box p {
-            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 30px;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .password-input {
-            background: transparent;
-            border: none; border-bottom: 2px solid var(--accent-rose);
-            color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 1.2rem;
-            padding: 10px 40px 10px 10px; /* Space on right for the button */
-            width: 250px; text-align: center;
-            outline: none; letter-spacing: 2px;
-            transition: border-color 0.3s ease;
-        }
-
-        .password-input:focus { border-bottom-color: var(--accent-gold); }
-
-        /* Mobile-friendly submit button inside the input */
-        .submit-btn {
-            position: absolute;
-            right: 5px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--accent-gold);
-            font-size: 1.2rem;
-            padding: 5px;
-            transition: color 0.3s ease;
-        }
-
-        .submit-btn:hover { color: var(--text-main); }
-
-        .error-msg {
-            color: #ff6b6b; font-size: 0.85rem; margin-top: 15px; height: 20px; opacity: 0; transition: opacity 0.3s ease;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-            20%, 40%, 60%, 80% { transform: translateX(5px); }
-        }
-        .shake { animation: shake 0.5s ease-in-out; border-bottom-color: #ff6b6b !important; }
-
         /* --- MAIN WEBSITE STYLES --- */
         .cursor-glow {
             position: fixed; top: 0; left: 0; width: 300px; height: 300px;
@@ -211,22 +135,6 @@
 </head>
 <body>
 
-    <!-- LOCK SCREEN -->
-    <div class="lock-screen" id="lockScreen">
-        <div class="lock-box">
-            <h2>Private Gallery</h2>
-            <p>Enter the secret word to view our moments.</p>
-            
-            <div class="input-wrapper">
-                <input type="password" id="passwordInput" class="password-input" placeholder="••••••••" autocomplete="off">
-                <!-- Added button for mobile users -->
-                <button id="submitBtn" class="submit-btn">➔</button>
-            </div>
-            
-            <div class="error-msg" id="errorMsg">Incorrect password. Try again.</div>
-        </div>
-    </div>
-
     <div class="cursor-glow"></div>
 
     <header class="hero">
@@ -251,15 +159,11 @@
             <h2 class="section-title">Our <span>Moments</span></h2>
         </div>
         
-        <!-- THE GRID CONTAINER -->
+        <!-- THE GRID CONTAINER (Fixed the duplication here) -->
         <div class="gallery">
             
-                  <!-- THE GRID CONTAINER -->
-        <div class="gallery">
-            
-            <!-- VIDEO 1 (Your 10MB compressed video) -->
+            <!-- VIDEO 1 -->
             <div class="gallery-item" data-aos="fade-up">
-                <!-- Changed preload to auto so the thumbnail shows -->
                 <video preload="auto" controls playsinline>
                     <source src="videos/video1.mp4" type="video/mp4">
                 </video>
@@ -298,31 +202,10 @@
                 <div class="caption">Holding your hand.</div>
             </div>
 
-        </div>
-        <!-- END OF GRID CONTAINER -->
-
-            <!-- PHOTOS ADDED BACK IN -->
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
-                <img src="photos/photo1.jpg" alt="Memory">
-                <div class="caption">The peace I find with you.</div>
-            </div>
-            
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
-                <img src="photos/photo2.jpg" alt="Memory">
-                <div class="caption">Watching you win District First.</div>
-            </div>
-
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
-                <img src="photos/photo3.jpg" alt="Memory">
-                <div class="caption">Holding your hand.</div>
-            </div>
-
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
                 <img src="photos/photo4.jpg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
-            
-            <!-- Add more photos or videos here by copying the blocks above -->
 
         </div>
         <!-- END OF GRID CONTAINER -->
@@ -343,48 +226,6 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <script>
-        // --- PASSWORD LOGIC ---
-        const correctPassword = "aidenparu";
-        const lockScreen = document.getElementById("lockScreen");
-        const passwordInput = document.getElementById("passwordInput");
-        const errorMsg = document.getElementById("errorMsg");
-        const submitBtn = document.getElementById("submitBtn");
-
-        function checkPassword() {
-            if (passwordInput.value === correctPassword) {
-                // Unlock!
-                lockScreen.classList.add("hidden");
-                setTimeout(() => { AOS.refresh(); }, 500);
-            } else {
-                // Wrong password
-                errorMsg.style.opacity = "1";
-                passwordInput.classList.add("shake");
-                passwordInput.value = "";
-                
-                setTimeout(() => {
-                    passwordInput.classList.remove("shake");
-                }, 500);
-            }
-        }
-
-        // Check password on Enter key (PC)
-        passwordInput.addEventListener("keypress", function(event) {
-            if (event.key === "Enter") {
-                checkPassword();
-            }
-        });
-
-        // Check password on Button click (Mobile & PC)
-        submitBtn.addEventListener("click", function(event) {
-            event.preventDefault(); // Prevent page reload
-            checkPassword();
-        });
-
-        // Hide error message when they start typing again
-        passwordInput.addEventListener("input", function() {
-            errorMsg.style.opacity = "0";
-        });
-
         // --- MAIN WEBSITE LOGIC ---
         AOS.init({ duration: 1000, once: true, offset: 100 });
         
