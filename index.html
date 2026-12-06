@@ -21,8 +21,6 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; cursor: none; }
-
-        /* Fix cursor for input fields so you can click and see the text cursor */
         input, button { cursor: text !important; }
         button { cursor: pointer !important; }
 
@@ -34,7 +32,6 @@
             overflow-x: hidden;
         }
 
-        /* --- MAIN WEBSITE STYLES --- */
         .cursor-glow {
             position: fixed; top: 0; left: 0; width: 300px; height: 300px;
             background: radial-gradient(circle, rgba(212, 142, 142, 0.08) 0%, rgba(15,14,17,0) 70%);
@@ -54,7 +51,6 @@
         }
 
         .hero h1 span { color: var(--accent-gold); font-style: italic; }
-
         .typewriter-container { height: 40px; margin-bottom: 40px; opacity: 0; animation: fadeUp 1.5s ease forwards 1s; }
         .typewriter { font-size: 1.2rem; color: var(--accent-rose); font-weight: 300; border-right: 2px solid var(--accent-rose); padding-right: 5px; animation: blink 1s step-end infinite; }
 
@@ -91,13 +87,6 @@
         }
 
         .gallery-item:hover img, .gallery-item:hover video { transform: scale(1.05); filter: grayscale(0%) brightness(1); }
-
-        .video-icon {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            color: rgba(255,255,255,0.7); width: 50px; height: 50px;
-            pointer-events: none; transition: opacity 0.3s ease; z-index: 10;
-        }
-        .gallery-item:hover .video-icon { opacity: 0; }
 
         .caption {
             position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px 20px 20px;
@@ -159,29 +148,29 @@
             <h2 class="section-title">Our <span>Moments</span></h2>
         </div>
         
-        <!-- THE GRID CONTAINER (Fixed the duplication here) -->
         <div class="gallery">
             
-            <!-- VIDEO 1 -->
+            <!-- VIDEO 1: Added #t=0.1 to force the thumbnail -->
             <div class="gallery-item" data-aos="fade-up">
-                <video preload="auto" controls playsinline>
-                    <source src="videos/video1.mp4" type="video/mp4">
+                <video preload="metadata" controls playsinline>
+                    <!-- Add #t=0.1 to the end of the video file -->
+                    <source src="videos/video4.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Our special video moment.</div>
             </div>
 
-            <!-- VIDEO 2 -->
+            <!-- VIDEO 2: Added #t=0.1 -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
-                <video preload="auto" controls playsinline>
-                    <source src="videos/video2.mp4" type="video/mp4">
+                <video preload="metadata" controls playsinline>
+                    <source src="videos/video2.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Another beautiful day.</div>
             </div>
 
-            <!-- VIDEO 3 -->
+            <!-- VIDEO 3: Added #t=0.1 -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
-                <video preload="auto" controls playsinline>
-                    <source src="videos/video3.mp4" type="video/mp4">
+                <video preload="metadata" controls playsinline>
+                    <source src="videos/video3.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Just us.</div>
             </div>
@@ -208,7 +197,6 @@
             </div>
 
         </div>
-        <!-- END OF GRID CONTAINER -->
     </main>
 
     <section class="emotional-core">
@@ -226,7 +214,6 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <script>
-        // --- MAIN WEBSITE LOGIC ---
         AOS.init({ duration: 1000, once: true, offset: 100 });
         
         const cursorGlow = document.querySelector('.cursor-glow');
@@ -245,7 +232,6 @@
                 setTimeout(typeWriter, 50);
             }
         }
-        
         setTimeout(typeWriter, 1500);
     </script>
 </body>
