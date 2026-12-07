@@ -107,6 +107,11 @@
         }
         .shake { animation: shake 0.5s ease-in-out; border-bottom-color: #ff6b6b !important; }
 
+        /* --- CLASSES TO HIDE ELEMENTS IN PUBLIC MODE --- */
+        .public-hidden {
+            display: none !important;
+        }
+
         /* --- MAIN WEBSITE STYLES --- */
         .cursor-glow {
             position: fixed; top: 0; left: 0; width: 300px; height: 300px;
@@ -215,6 +220,8 @@
             display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 350px; gap: 20px;
         }
 
+        .public-mode .gallery-container { padding-top: 40px; }
+
         .gallery-item {
             border-radius: 12px; overflow: hidden; position: relative; background-color: var(--card-bg);
             width: 100%; height: 100%;
@@ -270,7 +277,7 @@
     <div class="lock-screen" id="lockScreen">
         <div class="lock-box">
             <h2>Private Gallery</h2>
-            <p>Enter the secret word to view </p>
+            <p>Enter the secret word to view</p>
             
             <div class="input-wrapper">
                 <input type="password" id="passwordInput" class="password-input" placeholder="••••••••" autocomplete="off">
@@ -283,12 +290,12 @@
 
     <div class="cursor-glow"></div>
 
+    <!-- HERO SECTION -->
     <header class="hero">
         <div class="floating-ornament ornament-1">✦</div>
         <div class="floating-ornament ornament-2">✧</div>
         <div class="floating-ornament ornament-3">✦</div>
 
-        <!-- Changed title to Paruu & Ponnu -->
         <h1>Paruu <span>&</span> Ponnu</h1>
         
         <div class="typewriter-container">
@@ -302,7 +309,7 @@
     </header>
 
     <!-- INTERFAITH LOVE STORY SECTION -->
-    <section class="interfaith-section">
+    <section class="interfaith-section" id="secretLoveStory">
         <div class="faith-symbols" data-aos="zoom-in">
             <span>✝</span>
             <span>🕉</span>
@@ -319,36 +326,37 @@
         </div>
     </section>
 
-    <main class="gallery-container">
-        <div class="gallery-header" data-aos="fade-up">
+    <main class="gallery-container" id="galleryContainer">
+        <!-- GALLERY HEADER -->
+        <div class="gallery-header" data-aos="fade-up" id="galleryHeaderText">
             <h2 class="section-title">Our <span>Moments</span></h2>
         </div>
         
         <div class="gallery">
             
-            <!-- VIDEOS -->
-            <div class="gallery-item" data-aos="fade-up">
+            <!-- VIDEOS (Hidden in Public Mode) -->
+            <div class="gallery-item secret-video" data-aos="fade-up">
                 <video preload="metadata" controls playsinline>
                     <source src="videos/video4.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Our special video moment.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="100">
                 <video preload="metadata" controls playsinline>
                     <source src="videos/video2.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Another beautiful day.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
                 <video preload="metadata" controls playsinline>
                     <source src="videos/video3.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Just us.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
                 <video preload="metadata" controls playsinline>
                     <source src="videos/video5.mp4#t=0.1" type="video/mp4">
                 </video>
@@ -356,93 +364,107 @@
             </div>
 
             <!-- PHOTOS 1 - 16 -->
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo1.jpeg" alt="Memory">
                 <div class="caption">The peace I find with you.</div>
             </div>
             
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="100">
                 <img src="photos/photo2.jpeg" alt="Memory">
                 <div class="caption">Watching you win District First.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
                 <img src="photos/photo3.jpeg" alt="Memory">
                 <div class="caption">Holding your hand.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo4.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo5.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
+            <!-- VISIBLE TO EVERYONE -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo6.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo7.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo8.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
+            <!-- VISIBLE TO EVERYONE -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo9.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
+            <!-- VISIBLE TO EVERYONE -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo10.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
+            <!-- VISIBLE TO EVERYONE -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo11.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
+            <!-- VISIBLE TO EVERYONE -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo12.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
+            <!-- VISIBLE TO EVERYONE -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo13.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
+            <!-- VISIBLE TO EVERYONE -->
             <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo14.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo15.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
-            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <!-- HIDDEN FROM FAMILY (Added secret-video class) -->
+            <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="300">
                 <img src="photos/photo16.jpeg" alt="Memory">
                 <div class="caption">Our quiet sit-out conversations.</div>
             </div>
 
-            <!-- SPACE FOR PHOTOS 17 TO 30 -->
-            <!-- Copy and paste the block below to add more! -->
-
         </div>
     </main>
 
-    <section class="emotional-core">
+    <!-- EMOTIONAL CORE (Hidden in Public Mode) -->
+    <section class="emotional-core" id="secretEmotionalCore">
         <h2 data-aos="fade-up">Divinely Guided</h2>
         <p data-aos="fade-up" data-aos-delay="100">This isn't just about the physical moments. It's about the mental peace, the deep comfort, and the calm that washes over me just by seeing your face on a video call.</p>
         <div class="highlight" data-aos="zoom-in" data-aos-delay="300">
@@ -450,7 +472,8 @@
         </div>
     </section>
 
-    <footer class="footer">
+    <!-- FOOTER (Hidden in Public Mode) -->
+    <footer class="footer" id="secretFooter">
         <p>Built with <span class="heart">♥</span> by Aiden, for Krishnanjaliii.</p>
     </footer>
 
@@ -458,19 +481,52 @@
     
     <script>
         // --- PASSWORD LOGIC ---
-        const correctPassword = "aidenparu";
+        const publicPassword = "200927";     // Family/Public view (Photos Only, NO TEXT)
+        const secretPassword = "aidenparu";  // Private view (Everything)
+
         const lockScreen = document.getElementById("lockScreen");
         const passwordInput = document.getElementById("passwordInput");
         const errorMsg = document.getElementById("errorMsg");
         const submitBtn = document.getElementById("submitBtn");
 
         function checkPassword() {
-            if (passwordInput.value === correctPassword) {
-                // Unlock the site
+            const enteredPass = passwordInput.value;
+
+            if (enteredPass === secretPassword) {
+                // FULL ACCESS (Keep everything visible)
                 lockScreen.classList.add("hidden");
-                setTimeout(() => { AOS.refresh(); }, 500); // Refresh animations
+                setTimeout(() => { AOS.refresh(); }, 500); 
+                
+            } else if (enteredPass === publicPassword) {
+                // PUBLIC/FAMILY ACCESS (Hide ALL text and secret items)
+                
+                // 1. Hide the Hero section (Title, scroll indicator, etc.)
+                document.querySelector(".hero").classList.add("public-hidden");
+                
+                // 2. Hide Interfaith Love Story
+                document.getElementById("secretLoveStory").classList.add("public-hidden");
+                
+                // 3. Hide "Our Moments" header text
+                document.getElementById("galleryHeaderText").classList.add("public-hidden");
+                
+                // 4. Hide "Divinely Guided" text
+                document.getElementById("secretEmotionalCore").classList.add("public-hidden");
+                
+                // 5. Hide Footer text
+                document.getElementById("secretFooter").classList.add("public-hidden");
+
+                // 6. Hide all items marked as "secret-video" (Videos + hidden photos)
+                const secretItems = document.querySelectorAll(".secret-video");
+                secretItems.forEach(item => item.classList.add("public-hidden"));
+
+                // 7. Add a class to body to adjust gallery padding for pure photo view
+                document.body.classList.add("public-mode");
+
+                lockScreen.classList.add("hidden");
+                setTimeout(() => { AOS.refresh(); }, 500); 
+
             } else {
-                // Wrong password
+                // WRONG PASSWORD
                 errorMsg.style.opacity = "1";
                 passwordInput.classList.add("shake");
                 passwordInput.value = ""; 
