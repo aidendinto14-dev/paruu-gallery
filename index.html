@@ -7,7 +7,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@200;300;400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
@@ -269,6 +269,79 @@
             .interfaith-section h3 { font-size: 2rem; }
             .cursor-glow { display: none; } * { cursor: auto; }
         }
+
+        /* --- ONE MONTH SECTION --- */
+        .onemonth {
+            position: relative; padding: 120px 20px 140px; text-align: center; overflow: hidden;
+            background: radial-gradient(circle at 50% 0%, #2c1b24 0%, #0f0e11 70%);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .hearts-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+        .fheart { position: absolute; bottom: -40px; color: var(--accent-rose); opacity: 0; animation: riseHeart linear infinite; }
+        @keyframes riseHeart {
+            0% { transform: translateY(0) translateX(0) scale(.6); opacity: 0; }
+            10% { opacity: .55; }
+            100% { transform: translateY(-900px) translateX(var(--dx)) scale(1.3); opacity: 0; }
+        }
+        .onemonth > *:not(.hearts-bg) { position: relative; z-index: 1; }
+        .om-eyebrow { font-size: .85rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 18px; }
+        .om-title { font-family: 'Playfair Display', serif; font-size: 4.2rem; font-weight: 400; line-height: 1.15; margin-bottom: 14px; }
+        .om-title span {
+            font-style: italic;
+            background: linear-gradient(90deg, #cfa670, #d48e8e, #f4f0ec, #d48e8e, #cfa670);
+            background-size: 250% auto; -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+        @keyframes shimmer { to { background-position: 250% center; } }
+        .om-sub { color: var(--text-muted); font-weight: 300; font-size: 1.1rem; margin-bottom: 50px; }
+        .counter { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .cbox {
+            min-width: 100px; padding: 20px 14px; border-radius: 14px;
+            background: rgba(26,24,29,.65); border: 1px solid rgba(207,166,112,.25);
+            backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgba(0,0,0,.35);
+            animation: pulseBox 4s ease-in-out infinite;
+        }
+        .cbox:nth-child(2) { animation-delay: .5s; } .cbox:nth-child(3) { animation-delay: 1s; } .cbox:nth-child(4) { animation-delay: 1.5s; }
+        @keyframes pulseBox { 0%,100% { box-shadow: 0 10px 30px rgba(0,0,0,.35); } 50% { box-shadow: 0 10px 40px rgba(212,142,142,.25); } }
+        .cbox b { display: block; font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; color: var(--accent-rose); }
+        .cbox small { font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+
+        .envelope-wrap { margin: 90px auto 0; width: min(340px, 86vw); height: 230px; position: relative; perspective: 1000px; cursor: pointer !important; }
+        .envelope-wrap * { cursor: pointer !important; }
+        .envelope { position: relative; width: 100%; height: 100%; background: #2d222b; border-radius: 8px; box-shadow: 0 25px 60px rgba(0,0,0,.6), 0 0 60px rgba(212,142,142,.12); animation: envFloat 4s ease-in-out infinite; }
+        @keyframes envFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        .env-letter { position: absolute; left: 8%; top: 6%; width: 84%; height: 88%; background: #f4ece0; border-radius: 6px; z-index: 1; transition: transform 1s ease .55s; display: flex; align-items: center; justify-content: center; font-family: 'Caveat', cursive; font-size: 1.7rem; color: #6b4a4a; }
+        .envelope.open .env-letter { transform: translateY(-120px); }
+        .env-pocket { position: absolute; inset: 0; z-index: 2; background: linear-gradient(160deg, #3d2e39, #33262f); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); border-radius: 8px; }
+        .env-flap { position: absolute; top: 0; left: 0; width: 100%; height: 58%; background: #4d3846; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .8s ease, z-index 0s .4s; z-index: 3; }
+        .envelope.open .env-flap { transform: rotateX(180deg); z-index: 0; }
+        .env-seal { position: absolute; top: 46%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e8a0a0, #a64d57); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; z-index: 4; box-shadow: 0 4px 14px rgba(0,0,0,.5); animation: sealBeat 1.6s ease-in-out infinite; transition: opacity .4s; }
+        @keyframes sealBeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+        .envelope.open .env-seal { opacity: 0; animation: none; }
+        .tap-hint { margin-top: 40px; color: var(--accent-gold); letter-spacing: 3px; font-size: .85rem; text-transform: uppercase; animation: blinkHint 2s ease-in-out infinite; }
+        @keyframes blinkHint { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+
+        .letter-overlay { position: fixed; inset: 0; z-index: 5000; background: rgba(10,8,12,.93); backdrop-filter: blur(8px); overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility .8s ease; }
+        .letter-overlay.show { opacity: 1; visibility: visible; }
+        .letter-paper { position: relative; max-width: 680px; margin: 50px auto; width: calc(100% - 32px); background: #f6eee3; background-image: repeating-linear-gradient(transparent 0, transparent 43px, rgba(160,120,110,.12) 44px); color: #4a3b3b; border-radius: 10px; padding: 56px 44px 64px; box-shadow: 0 30px 80px rgba(0,0,0,.7); transform: translateY(40px) scale(.96); transition: transform 1s cubic-bezier(.2,.9,.3,1); }
+        .letter-overlay.show .letter-paper { transform: none; }
+        .letter-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.5rem; color: #8a6a6a; padding: 6px 10px; }
+        .letter-close, .letter-close * { cursor: pointer !important; }
+        .lp { font-family: 'Caveat', cursive; font-size: 1.5rem; line-height: 1.75; margin-bottom: 1.3em; opacity: 0; transform: translateY(22px); transition: opacity 1.1s ease, transform 1.1s ease; }
+        .lp.show { opacity: 1; transform: none; }
+        .lp.greet { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.9rem; color: #a64d57; line-height: 1.4; }
+        .lp.sign { text-align: right; font-size: 1.8rem; color: #a64d57; margin-bottom: 0; }
+
+        .confetti-heart { position: fixed; top: -50px; z-index: 6000; pointer-events: none; animation: fallHeart linear forwards; }
+        @keyframes fallHeart { to { transform: translateY(115vh) translateX(var(--dx)) rotate(var(--rot)); opacity: .9; } }
+
+        @media (max-width: 600px) {
+            .om-title { font-size: 2.8rem; }
+            .cbox { min-width: 78px; } .cbox b { font-size: 2rem; }
+            .letter-paper { padding: 50px 24px 50px; }
+            .lp { font-size: 1.3rem; } .lp.greet { font-size: 1.6rem; }
+        }
     </style>
 </head>
 <body>
@@ -307,6 +380,31 @@
             <div class="mouse"></div>
         </div>
     </header>
+
+    <!-- ONE MONTH SECTION (Private only) -->
+    <section class="onemonth" id="secretOneMonth">
+        <div class="hearts-bg" id="heartsBg"></div>
+        <p class="om-eyebrow" data-aos="fade-up">19 November &rarr; 19 December</p>
+        <h2 class="om-title" data-aos="zoom-in" data-aos-delay="150">Happy <span>1 Month</span>,<br>Paru Kuttii &#10084;&#65039;</h2>
+        <p class="om-sub" data-aos="fade-up" data-aos-delay="300">of choosing each other, every single day.</p>
+
+        <div class="counter" data-aos="fade-up" data-aos-delay="400">
+            <div class="cbox"><b id="cDays">0</b><small>Days</small></div>
+            <div class="cbox"><b id="cHours">0</b><small>Hours</small></div>
+            <div class="cbox"><b id="cMins">0</b><small>Minutes</small></div>
+            <div class="cbox"><b id="cSecs">0</b><small>Seconds</small></div>
+        </div>
+
+        <div class="envelope-wrap" id="envelopeWrap" data-aos="zoom-in" data-aos-delay="500">
+            <div class="envelope" id="envelope">
+                <div class="env-letter">For Paru &hearts;</div>
+                <div class="env-pocket"></div>
+                <div class="env-flap"></div>
+                <div class="env-seal">&hearts;</div>
+            </div>
+        </div>
+        <p class="tap-hint">Tap the envelope to open</p>
+    </section>
 
     <!-- INTERFAITH LOVE STORY SECTION -->
     <section class="interfaith-section" id="secretLoveStory">
@@ -499,6 +597,23 @@
         <p>Built with <span class="heart">♥</span> by Aiden, for Krishnanjaliii.</p>
     </footer>
 
+
+    <!-- LETTER OVERLAY -->
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter-paper">
+            <button class="letter-close" id="letterClose" aria-label="Close">&#10005;</button>
+            <div id="letterBody">
+                <p class="lp greet">Happy 1 Month, Paru Kuttii &#10084;&#65039;</p>
+                <p class="lp">Ithu ezhuthumbol ente manassil ippo orupaadu feelings aanu. Nammal orumichu start cheythittu ippo oru maasam aayi ennu parayumbol viswasikkaan thanne paadaanu. Ee oru maasam kondu nee enikku enthokke aanu thannathu ennu ninakku thanne ariyilla. Just oru month aanengilum, enikku kure kaalamayi ninne ariyaam enna oru comfort-um safety-um aanu ninakku aduthu enikku kittunnathu.</p>
+                <p class="lp">Innale &mdash; December 18 &mdash; ente jeevithathile ettavum beautiful aaya days-il onnaanu. Sathyam paranjaal, athu nadakkumo ennu polum nammal vichaarichilla. Veettile situations okke kaaranam nee mood off aayi irunnappol enikkum vishamam undayirunnu. Pakshe, ellam sheriyaayi ninne nerittu kaanaan patti, aa oru hug, ninte kaiyil ring ittu kodutha aa moment, koode irunnu food kazhicha aa samayam... athokke ente manassil forever oru core memory aayi nilkkum. Ningalude veettukaarude concern enikku nannayi manassilaavum, athu njan eppozhum respect cheyyum. Time aavumbol ellaam nammal aagrahikkunna pole thanne nadakkum, athuvare nammukku patience-ode koode nilkkaam.</p>
+                <p class="lp">Nee ente life-il vannathu kondu enikku oru positive change thanne undaayittundu. Njan enikku vendiyum, nammude future-inu vendiyum ennaalum kurachukoodi better aavaan try cheyyukayaanu. Ellaam nalla reethiyil kondupovaan, ninte koode eppozhum undaavaan enikku aagrahamundu.</p>
+                <p class="lp">Enikku oru valiya promise onnum parayaan ariyilla, pakshe ithra maathram parayaam &mdash; ninte santhoshathilum vishamathilum, ella situation-ilum ninte koode oru friend aayittum, partner aayittum njan undaavum. Cheriya karyangalil polum ninne happy aakkaan njan eppozhum sramikkum.</p>
+                <p class="lp">Thank you for being you, for all the smiles, and for choosing me. Happy 1 month anniversary, Paru. Here&rsquo;s to many more months and years together.</p>
+                <p class="lp sign">Always yours,<br>Aiden &#129293;</p>
+            </div>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <script>
@@ -534,6 +649,9 @@
                 // 4. Hide "Divinely Guided" text
                 document.getElementById("secretEmotionalCore").classList.add("public-hidden");
                 
+                document.getElementById("secretOneMonth").classList.add("public-hidden");
+                document.getElementById("letterOverlay").classList.add("public-hidden");
+
                 // 5. Hide Footer text
                 document.getElementById("secretFooter").classList.add("public-hidden");
 
@@ -601,6 +719,93 @@
             }
         }
         setTimeout(typeWriter, 1500);
+
+        // --- ONE MONTH LOGIC ---
+        (function () {
+            const start = new Date("2026-11-19T00:00:00+05:30");
+            const pad = (n) => String(n).padStart(2, "0");
+            function tick() {
+                let diff = Math.max(0, Date.now() - start.getTime());
+                const days = Math.floor(diff / 86400000); diff -= days * 86400000;
+                const hrs = Math.floor(diff / 3600000); diff -= hrs * 3600000;
+                const mins = Math.floor(diff / 60000); diff -= mins * 60000;
+                const secs = Math.floor(diff / 1000);
+                document.getElementById("cDays").textContent = days;
+                document.getElementById("cHours").textContent = pad(hrs);
+                document.getElementById("cMins").textContent = pad(mins);
+                document.getElementById("cSecs").textContent = pad(secs);
+            }
+            tick(); setInterval(tick, 1000);
+
+            // floating hearts in background
+            const bg = document.getElementById("heartsBg");
+            const glyphs = ["♥", "♡", "✦", "❤"];
+            for (let k = 0; k < 22; k++) {
+                const h = document.createElement("span");
+                h.className = "fheart";
+                h.textContent = glyphs[k % glyphs.length];
+                h.style.left = Math.random() * 100 + "%";
+                h.style.fontSize = (12 + Math.random() * 22) + "px";
+                h.style.animationDuration = (9 + Math.random() * 9) + "s";
+                h.style.animationDelay = (Math.random() * 10) + "s";
+                h.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+                bg.appendChild(h);
+            }
+
+            function burst() {
+                const items = ["❤️", "🤍", "💖", "💗", "✨", "💕"];
+                for (let k = 0; k < 44; k++) {
+                    const c = document.createElement("span");
+                    c.className = "confetti-heart";
+                    c.textContent = items[Math.floor(Math.random() * items.length)];
+                    c.style.left = Math.random() * 100 + "vw";
+                    c.style.fontSize = (16 + Math.random() * 22) + "px";
+                    c.style.animationDuration = (3.5 + Math.random() * 3) + "s";
+                    c.style.animationDelay = (Math.random() * 1.2) + "s";
+                    c.style.setProperty("--dx", (Math.random() * 200 - 100) + "px");
+                    c.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+                    document.body.appendChild(c);
+                    setTimeout(() => c.remove(), 8000);
+                }
+            }
+
+            const wrap = document.getElementById("envelopeWrap");
+            const envelope = document.getElementById("envelope");
+            const overlay = document.getElementById("letterOverlay");
+            const closeBtn = document.getElementById("letterClose");
+            const paras = document.querySelectorAll("#letterBody .lp");
+            let revealed = false, userScrolled = false, timers = [];
+
+            overlay.addEventListener("wheel", () => { userScrolled = true; }, { passive: true });
+            overlay.addEventListener("touchmove", () => { userScrolled = true; }, { passive: true });
+
+            function reveal() {
+                if (revealed) { paras.forEach(p => p.classList.add("show")); return; }
+                revealed = true; userScrolled = false;
+                paras.forEach((p, idx) => {
+                    timers.push(setTimeout(() => {
+                        p.classList.add("show");
+                        if (!userScrolled) {
+                            setTimeout(() => p.scrollIntoView({ behavior: "smooth", block: "center" }), 350);
+                        }
+                    }, 1200 + idx * 2600));
+                });
+            }
+
+            wrap.addEventListener("click", () => {
+                envelope.classList.add("open");
+                setTimeout(() => {
+                    overlay.classList.add("show");
+                    burst();
+                    reveal();
+                }, 1500);
+            });
+
+            closeBtn.addEventListener("click", () => {
+                overlay.classList.remove("show");
+                setTimeout(() => envelope.classList.remove("open"), 800);
+            });
+        })();
     </script>
 </body>
 </html>
