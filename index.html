@@ -979,5 +979,52 @@
   draw();setInterval(draw,30000);
 })();
 </script>
+<style>
+ #mathUs{padding:90px 16px;text-align:center;background:radial-gradient(circle at 50% 0,#1d2036,#0f0e11 75%)}
+ #mathUs h2{font:400 2rem 'Playfair Display',serif;color:#cfa670;margin-bottom:8px}
+ #mathUs .sub{color:#a09d9a;margin-bottom:28px}
+ #muCard{max-width:520px;margin:auto;background:#1a181d;border:1px solid rgba(207,166,112,.35);border-radius:18px;padding:26px 22px}
+ #muStep{font-size:.8rem;letter-spacing:3px;color:#cfa670;text-transform:uppercase;margin-bottom:10px}
+ #muQ{font-size:1.2rem;margin-bottom:18px}
+ #muIn{width:120px;text-align:center;font:1.6rem 'Outfit',sans-serif;background:transparent;border:0;border-bottom:2px solid #d48e8e;color:#f4f0ec;outline:none}
+ #muGo{margin-left:10px;font-size:1.3rem;background:none;border:0;color:#cfa670;cursor:pointer!important}
+ #muMsg{min-height:2.6em;margin-top:16px;font:1.5rem/1.4 'Caveat',cursive;color:#f6eee3}
+ #muWin{max-width:520px;margin:22px auto 0;text-align:left}
+ #muWin p{background:#2c1b24;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-size:1rem;animation:fadeUp .8s ease both}
+ #muEnd{max-width:520px;margin:26px auto 0;font:1.6rem/1.5 'Caveat',cursive;color:#f6eee3}
+ .public-mode #mathUs{display:none}
+</style>
+<script>
+(function(){
+  if(!window.fx){window.fx=function(x,y,ch,dx,dy,t){const s=document.createElement('span');s.className='fx';s.textContent=ch;
+    s.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+(14+Math.random()*16)+'px;--x:'+dx+'px;--y:'+dy+'px;--t:'+t+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),t*1000)}}
+  const S=[
+   {q:'Ninte theeyathi 27. Randu ankavum thammil kazhichaal (7 − 2) ethra?',a:5,h:'7 − 2 aanu kandupidikkendathu 🙂',w:'5! Ente birthday date: 5 March 2009 💗'},
+   {q:'Ente birthday 5/3/2009. Ellaa ankangalum kootti nokku: 5+3+2+0+0+9 = ?',a:19,h:'5+3 = 8, 2+0+0+9 = 11',w:'19! Njan ninne propose cheytha divasam: 19 November 💍'},
+   {q:'Nammal randaalum 2009-il janichavar. 2+0+0+9 = ?',a:11,w:'11! Propose cheytha maasam November, 11-aam maasam 🌹'},
+   {q:'Ente birthday kazhinju ninte birthday varaan 236 divasam (5 Mar → 27 Oct). 2+3+6 = ?',a:11,w:'Veendum 11! Nammude birthdays thammilulla divasangalum November-ilekku thanne 💞'},
+   {q:'Ee varisha nokku: 27, 19, 11, ?',a:3,h:'Oro thavanayum 8 veetham kurayunnu',w:'3, ente birthday maasam (March)! 27 → 19 → 11 → 3. Aa 8 = ente 5+3 🤯'},
+   {q:'27 October muthal 19 November vare ethra divasam?',a:23,h:'October-il baakki 4 divasam + November-il 19',w:'23! Propose cheythathu 6:23 pm-il, aa 23 thanne ⏰'},
+   {q:'6:23 pm = 18:23. 23 − 18 = ?',a:5,w:'Veendum 5, ente birthday date! 🫶'},
+   {q:'Avasaanam: 23 − 6 = ?',a:17,w:'17! Propose cheytha divasam randaalkkum 17 vayassu aayirunnu 💍'}
+  ];
+  document.getElementById('galleryContainer').insertAdjacentHTML('beforebegin','<section id="mathUs"><h2>🔢 Oru kanakku undu 🔢</h2><p class="sub">Ellaa utharavum ninte kayyil thanne und, Paru.</p><div id="muCard"><div id="muStep"></div><div id="muQ"></div><div><input id="muIn" type="number" inputmode="numeric" autocomplete="off"><button id="muGo" aria-label="Check">➔</button></div><div id="muMsg"></div></div><div id="muWin"></div><div id="muEnd" hidden></div></section>');
+  const $=id=>document.getElementById(id);let k=0;
+  function show(){const s=S[k];$('muStep').textContent='Clue '+(k+1)+' / '+S.length;$('muQ').textContent=s.q;$('muIn').value='';$('muMsg').textContent='';$('muIn').focus({preventScroll:true})}
+  function check(){
+    const s=S[k],v=parseInt($('muIn').value,10);if(isNaN(v))return;
+    if(v!==s.a){$('muMsg').textContent=s.h?'Almost! Hint: '+s.h:'Onnu koode nokku 🙈';$('muIn').animate([{translate:'0'},{translate:'-8px'},{translate:'8px'},{translate:'0'}],300);return}
+    const p=document.createElement('p');p.textContent=s.w;$('muWin').append(p);
+    const r=$('muCard').getBoundingClientRect();for(let n=0;n<10;n++)fx(r.left+r.width/2,r.top+40,['💗','✨','🔢'][n%3],Math.random()*260-130,Math.random()*-180,1.2);
+    k++;if(k<S.length){show();return}
+    $('muCard').hidden=true;$('muEnd').hidden=false;
+    $('muEnd').innerHTML='Bonus: ninte 27 − ente 5 = 22, nammude propose theeyathi (19/11/2026) ankangal kootti nokku, 22 thanne 😌<br><br>Ithu yaadrichikam aanennu njan vishwasikkunnilla, Paru. Nammal kandumuttiyathu ee kanakkukalil ellaam ezhuthi vechittundu 💗';
+    for(let n=0;n<40;n++)setTimeout(()=>fx(Math.random()*innerWidth,-20,['💗','✨','🤍'][n%3],Math.random()*120-60,innerHeight+40,4),n*60);
+  }
+  $('muGo').onclick=check;$('muIn').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  show();
+})();
+</script>
 </body>
 </html>
