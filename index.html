@@ -925,5 +925,59 @@
   setInterval(()=>{if(!document.hidden&&document.body.classList.contains('opened'))drop('❄',8)},250);
 })();
 </script>
+<style>
+ #giftCal{padding:80px 16px;text-align:center;background:radial-gradient(circle at 50% 0,#2a1620,#0f0e11 75%)}
+ #giftCal h2{font:400 2rem 'Playfair Display',serif;color:#cfa670;margin-bottom:8px}
+ #giftCal .sub{color:#a09d9a;margin-bottom:30px}
+ #gcGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;max-width:760px;margin:auto}
+ .gc{border:2px solid #cfa670;border-radius:18px;background:#1a181d;color:#f4f0ec;padding:14px 6px;font:inherit;cursor:pointer!important}
+ .gc b{display:block;font:400 1.6rem 'Playfair Display',serif;color:#d48e8e}.gc em{display:block;font-size:2rem;font-style:normal}
+ .gc small{font-size:.72rem;color:#a09d9a}
+ .gc.ready{animation:wig 2s infinite;border-color:#6fe08a;box-shadow:0 0 18px rgba(111,224,138,.35)}
+ .gc.done{border-color:#d48e8e;background:#2c1b24}.gc.locked{opacity:.55}
+ #gcView{max-width:520px;margin:30px auto 0;background:#f6eee3;color:#4a3b3b;border-radius:14px;padding:26px;font:1.6rem/1.5 'Caveat',cursive}
+ #gcView h3{font:italic 1.5rem 'Playfair Display',serif;color:#a64d57;margin-bottom:8px}
+ #gcView img{max-width:100%;border-radius:10px;margin-top:12px}
+ .public-mode #giftCal{display:none}
+</style>
+<script>
+(function(){
+  /* === EDIT CHEYYAAN: at = thurakkunna samayam (IST), t = title, m = message, img = photo path (venel) === */
+  const G=[
+   {at:'2026-12-23T00:00',t:'Gift 1 🎀',m:'Ninte oru smile mathi ente ee divasam adipoli aakkaan. Innu full smile cheyyanam, deal?💗'},
+   {at:'2026-12-24T00:00',t:'Christmas Eve 🌟',m:'Innu raathri nammal randaalum orumichu oru paattu kelkkaam, video call-il.'},
+   {at:'2026-12-25T20:00',t:'Merry Christmas 🎄',m:'Merry Christmas, Paru 🎄❤️ Ee Christmas-inu ente ettavum valiya gift nee aanu.'},
+   {at:'2026-12-26T00:00',t:'Hug coupon 🤗',m:'Oru hug coupon. Nerittu kaanumbol redeem cheyyaam, expiry illa.'},
+   {at:'2026-12-27T00:00',t:'Ninte 3 karyangal 💗',m:'Ninte ettavum ishtamulla 3 karyangal ente manassil und. Nerittu parayaam.'},
+   {at:'2026-12-28T00:00',t:'Dinner coupon 🍝',m:'Oru dinner date coupon. Menu nee select cheyyum.'},
+   {at:'2026-12-29T00:00',t:'Selfie challenge 📸',m:'Innu ninte oru cute selfie ayakk. Njan thirichum ayakkaam.'},
+   {at:'2026-12-30T00:00',t:'Ormakal 🧸',m:'Nammude ettavum ishtapetta ormakalil onnu innu orumichu ormikkaam.'},
+   {at:'2026-12-31T00:00',t:'Year end 🌙',m:'2026-il nee ente life-il vannathu ettavum nalla karyam aanu. 2027-ilum koode undaakum.'},
+   {at:'2027-01-01T00:00',t:'Happy New Year 🎆',m:'Nammude aadyathe year-inte thudakkam. Ee year nirayae ormakal undaakkaam, Paru.'}
+  ];
+  const old=document.getElementById('xmasGift'); if(old) old.remove();
+  const peek=location.hash==='#peek';
+  let seen={}; try{seen=JSON.parse(localStorage.getItem('gcSeen')||'{}')}catch(e){}
+  document.getElementById('galleryContainer').insertAdjacentHTML('beforebegin','<section id="giftCal"><h2>🎄 10 Days, 10 Gifts 🎁</h2><p class="sub">Oro divasavum oru gift. Aa divasam aakumbol maathram thurakkum.</p><div id="gcGrid"></div><div id="gcView" hidden></div></section>');
+  const grid=document.getElementById('gcGrid'),view=document.getElementById('gcView');
+  const btns=G.map((g,k)=>{const b=document.createElement('button');b.className='gc';
+    b.onclick=()=>{const left=new Date(g.at+'+05:30')-Date.now();
+      if(left>0&&!peek){b.animate([{rotate:'0deg'},{rotate:'-8deg'},{rotate:'8deg'},{rotate:'0deg'}],350);return}
+      seen[k]=1;try{localStorage.setItem('gcSeen',JSON.stringify(seen))}catch(e){}
+      view.hidden=false;view.replaceChildren();
+      const h=document.createElement('h3');h.textContent=g.t;const p=document.createElement('p');p.textContent=g.m;view.append(h,p);
+      if(g.img){const i=document.createElement('img');i.src=g.img;view.append(i)}
+      view.scrollIntoView({behavior:'smooth',block:'center'});
+      for(let n=0;n<14;n++)fx(innerWidth/2,innerHeight/2,['💗','✨','🎀','🎄'][n%4],Math.random()*300-150,Math.random()*-250,1.4);
+      draw()};
+    grid.append(b);return b});
+  function draw(){G.forEach((g,k)=>{const left=new Date(g.at+'+05:30')-Date.now(),b=btns[k],d=new Date(g.at+'+05:30');
+    const open=left<=0||peek;b.className='gc '+(seen[k]?'done':open?'ready':'locked');
+    const lbl=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
+    const st=seen[k]?'Opened ♥':open?'Thurakku!':(left<864e5?Math.floor(left/36e5)+'h '+Math.floor(left%36e5/6e4)+'m':'Lock');
+    b.innerHTML='<b>'+lbl+'</b><em>'+(seen[k]?'💝':open?'🎁':'🔒')+'</em><small>'+st+'</small>'})}
+  draw();setInterval(draw,30000);
+})();
+</script>
 </body>
 </html>
