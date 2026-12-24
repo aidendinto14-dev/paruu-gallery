@@ -945,7 +945,7 @@
   /* === EDIT CHEYYAAN: at = thurakkunna samayam (IST), t = title, m = message, img = photo path (venel) === */
   const G=[
    {at:'2026-12-23T00:00',t:'Gift 1 🎀',m:'Ninte oru smile mathi ente ee divasam adipoli aakkaan. Innu full smile cheyyanam, deal?💗😘'},
-   {at:'2026-12-24T00:00',t:'Christmas Eve 🌟',m:'Innu raathri nammal randaalum orumichu oru paattu kelkkaam, video call-il.'},
+   {at:'2026-12-24T00:00',az:1,t:'Christmas Eve 🌟',m:'Innu raathri nammal randaalum orumichu oru paattu kelkkaam, video call-il.'},
    {at:'2026-12-25T20:00',t:'Merry Christmas 🎄',m:'Merry Christmas, Paru 🎄❤️ Ee Christmas-inu ente ettavum valiya gift nee aanu.'},
    {at:'2026-12-26T00:00',t:'Hug coupon 🤗',m:'Oru hug coupon. Nerittu kaanumbol redeem cheyyaam, expiry illa.'},
    {at:'2026-12-27T00:00',t:'Ninte 3 karyangal 💗',m:'Ninte ettavum ishtamulla 3 karyangal ente manassil und. Nerittu parayaam.'},
@@ -966,7 +966,7 @@
       seen[k]=1;try{localStorage.setItem('gcSeen',JSON.stringify(seen))}catch(e){}
       view.hidden=false;view.replaceChildren();
       const h=document.createElement('h3');h.textContent=g.t;const p=document.createElement('p');p.textContent=g.m;view.append(h,p);
-      if(g.img){const i=document.createElement('img');i.src=g.img;view.append(i)}
+      if(g.img){const i=document.createElement('img');i.src=g.img;view.append(i)}if(g.az&&window.AZ){const ol=document.createElement('div');ol.id='azList';window.AZ.forEach((x,n)=>{const r=document.createElement('p');r.style.animationDelay=(n*0.12)+'s';const b=document.createElement('b');b.textContent=x[0]+' – '+x[1];r.append(b,document.createTextNode(' '+x[2]));ol.append(r)});view.append(ol)}
       view.scrollIntoView({behavior:'smooth',block:'center'});
       for(let n=0;n<14;n++)fx(innerWidth/2,innerHeight/2,['💗','✨','🎀','🎄'][n%4],Math.random()*300-150,Math.random()*-250,1.4);
       draw()};
@@ -1025,6 +1025,41 @@
   $('muGo').onclick=check;$('muIn').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
   show();
 })();
+</script>
+<style>
+ #azList{margin-top:14px;text-align:left}
+ #azList p{font:1.3rem/1.4 'Caveat',cursive;margin:9px 0;animation:fadeUp .8s ease both}
+ #azList b{color:#a64d57;font:italic 1.1rem 'Playfair Display',serif}
+</style>
+<script>
+window.AZ=[
+ ['A','Affection','ninte snehathinte cheriya karyam polum enikku valiyathaanu'],
+ ['B','Bond','randu faith, oru manassu'],
+ ['C','Comfort','ninte aduthu enikku kittunna safety'],
+ ['D','Dreams','nammal orumichu sketch cheyyunna nammude future'],
+ ['E','Everyday','oro divasavum nammal pinneyum choose cheyyunnu'],
+ ['F','Forever','njan aagrahikkunna kaalam'],
+ ['G','Giggles','ninte chirikkunna shabdam, ellaa vishamavum maattum'],
+ ['H','Hug','nerittu tharaan baaki ulla aa hug'],
+ ['I','Inspiration','ninte koode kurachukoodi better aavaan thonnum'],
+ ['J','Joy','ninte oru message mathi ente divasam nannaakaan'],
+ ['K','Kindness','ninte manassinte nanma'],
+ ['L','Loyalty','ethu situation-ilum ninte koode'],
+ ['M','Mwole','ente swantham mwole'],
+ ['N','Nammal','njanum nee-yum, onnichu'],
+ ['O','Openness','ennodu ellaam para, njan kelkkum'],
+ ['P','Peace','in your peace, I find my God'],
+ ['Q','Quiet moments','silent prayer pole, nammal randaalum kaanunna shaanthatha'],
+ ['R','Respect','randu veettukaarodum randu faith-inodum'],
+ ['S','Smile','ente favourite sunshine'],
+ ['T','Trust','ninne njan vishwasikkunnu'],
+ ['U','Understanding','paranjillenkilum manassilaakkunna aa ishtam'],
+ ['V','Video call','ninte mukham kaanumbol manassu calm aakum'],
+ ['W','Warmth','ninte snehathinte chood'],
+ ['X','X-factor','ninne mattellaavarilninnum veru thirikkunna aa oru karyam'],
+ ['Y','You','ente favourite feeling'],
+ ['Z','Zest','nee vannathode ente divasangalkku puthiya utsaaham']
+];
 </script>
 </body>
 </html>
