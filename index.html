@@ -1072,5 +1072,105 @@ window.AZ=[
 <script>
 document.getElementById('galleryContainer').insertAdjacentHTML('beforebegin','<section id="gamesLink"><h2>🎮 Kalikkaam?</h2><p>Free aakumbol kalikkaan cheriya games</p><a href="games.html">Games-ilekku pokaam 🧸</a></section>');
 </script>
+<style>
+ #xmasSpecial{padding:90px 16px 100px;text-align:center;background:radial-gradient(circle at 50% 0,#17342a,#0f0e11 72%);position:relative;overflow:hidden}
+ #xmasSpecial h2{font:400 2.1rem 'Playfair Display',serif;color:#cfa670;margin-bottom:6px}
+ #xmasSpecial .sub{color:#a09d9a;margin-bottom:26px}
+ #xmasSpecial h3{font:400 1.5rem 'Playfair Display',serif;color:#d48e8e;margin:56px 0 4px}
+ #xsCount{font-size:1.5rem;color:#f4f0ec;margin:18px 0}
+ .xsBtn{background:#c62f3b;color:#fff;border:0;border-radius:26px;padding:12px 26px;font:inherit;font-size:1.05rem;cursor:pointer!important;box-shadow:0 8px 24px rgba(198,47,59,.4)}
+ #xsSanta{width:150px;margin:0 auto;display:block;animation:xsBob 2.6s ease-in-out infinite}
+ @keyframes xsBob{50%{transform:translateY(-8px) rotate(2deg)}}
+ @keyframes xsIn{from{transform:translateY(-120px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+ #xsStage{max-width:480px;margin:0 auto}
+ #xsStage.in #xsSanta{animation:xsIn 1s cubic-bezier(.2,.9,.3,1.2) both,xsBob 2.6s 1s ease-in-out infinite}
+ #xsBubble{background:#f6eee3;color:#4a3b3b;border-radius:18px;padding:18px 20px;margin:18px auto 12px;font:1.55rem/1.4 'Caveat',cursive;min-height:5.2em;position:relative}
+ #xsBubble::before{content:'';position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#f6eee3}
+ #xsGiftCard{max-width:460px;margin:22px auto 0;border:2px dashed #cfa670;border-radius:18px;padding:22px;background:rgba(198,47,59,.15);font:1.6rem/1.5 'Caveat',cursive;color:#f6eee3;animation:fadeUp 1s both}
+ #xsGiftCard b{display:block;font:italic 1.25rem 'Playfair Display',serif;color:#cfa670;margin-bottom:6px}
+ #xsTree{width:230px;margin:16px auto 0;display:block}
+ .xsOrn{cursor:pointer!important;transition:transform .3s;transform-box:fill-box;transform-origin:center}
+ .xsOrn:hover{transform:scale(1.25)}.xsOrn.found{stroke:#fff;stroke-width:2.5}
+ .xsLt{animation:xsTw 1.4s infinite}.xsLt:nth-child(2n){animation-delay:.5s}.xsLt:nth-child(3n){animation-delay:.9s}
+ @keyframes xsTw{50%{opacity:.2}}
+ #xsOrnMsg{min-height:3em;font:1.6rem/1.4 'Caveat',cursive;color:#f6eee3;max-width:420px;margin:10px auto 0}
+ #xsGlobe{width:210px;margin:18px auto 0;cursor:pointer!important}
+ #xsGlobe .gl{width:210px;height:210px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),rgba(120,170,220,.25) 45%,rgba(30,50,90,.5));border:3px solid rgba(255,255,255,.35);box-shadow:inset 0 -18px 30px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.5)}
+ #xsGlobe .ph{position:absolute;left:50%;bottom:16px;width:104px;height:104px;margin-left:-52px;border-radius:50%;object-fit:cover;border:3px solid #f6eee3;font-size:3rem;line-height:98px;background:#2c1b24}
+ #xsGlobe .sn{position:absolute;inset:0;pointer-events:none}
+ #xsGlobe .sn i{position:absolute;top:-10px;color:#fff;font-style:normal;animation:xsFall linear forwards}
+ @keyframes xsFall{to{transform:translate(var(--x),230px);opacity:.3}}
+ #xsGlobe .gb{width:150px;height:34px;margin:-6px auto 0;border-radius:6px 6px 14px 14px;background:linear-gradient(#7b3a2a,#4a2218);position:relative}
+ #xsGlobe.shake .gl{animation:xsShake .6s}
+ @keyframes xsShake{20%{rotate:-8deg}40%{rotate:8deg}60%{rotate:-5deg}80%{rotate:4deg}}
+ .public-mode #xmasSpecial{display:none}
+ .fx{position:fixed;pointer-events:none;z-index:6000;animation:fx var(--t) ease-in forwards}
+ @keyframes fx{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+ @media (prefers-reduced-motion:reduce){#xsSanta,.xsLt{animation:none}}
+</style>
+<script>
+(function(){
+  const OPEN=new Date('2026-12-25T00:00:00+05:30');   /* Santa varunna samayam (IST) */
+  const peek=location.hash==='#peek';
+  const LINES=[
+    'Ho ho ho! 🎅 Merry Christmas, Paru!',
+    'Njan Santa. Ee varsham ente list-il ninte peru ettavum mukalil aayirunnu.',
+    'Ee 2026-il nee oru wish cheythu: Aiden-te oppam life long happy aayi jeevikkanam ennu.',
+    'Aa wish njan kettu, Paru. 🌟',
+    'Athaanu ente 2026-le Christmas gift ninakku: Aiden-te oppam ninakku life long happy aayi jeevikkaan pattum. 🎁💗',
+    'Ini ninakku cheyyaan onnu mathram: ennum chirikkuka. Baakki njan nokkikkolaam. Merry Christmas! Ho ho ho! 🎄'
+  ];
+  const ORN=[
+    ['#e53946',100,70,'Ninte smile, ente favourite sunshine ☀️'],
+    ['#ffd166',74,112,'Nee vannathode ente life-il oru positive change vannu 💗'],
+    ['#6fe08a',126,118,'Randu faith, oru peace 🕉️✝️'],
+    ['#9ad1ff',60,158,'Ethu situation-ilum ninte koode njan undaakum 🤝'],
+    ['#ff9ecb',100,150,'Ente favourite feeling nee aanu 💖'],
+    ['#e53946',140,162,'Nammude future orumichu sketch cheyyunnu ✏️'],
+    ['#ffd166',86,198,'Merry Christmas, Paru 🎄']
+  ];
+  if(!window.fx){window.fx=function(x,y,ch,dx,dy,t){const s=document.createElement('span');s.className='fx';s.textContent=ch;s.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+(14+Math.random()*16)+'px;--x:'+dx+'px;--y:'+dy+'px;--t:'+t+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),t*1000)}}
+  const rain=(n,list)=>{for(let k=0;k<n;k++)setTimeout(()=>fx(Math.random()*innerWidth,-20,list[k%list.length],Math.random()*120-60,innerHeight+40,4),k*60)};
+  const santa='<svg id="xsSanta" viewBox="0 0 120 150" aria-label="Santa"><path d="M16 150Q20 102 60 98Q100 102 104 150Z" fill="#c62f3b"/><rect x="28" y="124" width="64" height="9" fill="#2a1620"/><rect x="52" y="122" width="16" height="13" rx="2" fill="#cfa670"/><circle cx="60" cy="64" r="27" fill="#f2c9a5"/><circle cx="46" cy="70" r="5" fill="#f29ca8" opacity=".6"/><circle cx="74" cy="70" r="5" fill="#f29ca8" opacity=".6"/><path d="M30 70Q60 142 90 70Q76 94 60 94Q44 94 30 70Z" fill="#fff"/><ellipse cx="51" cy="78" rx="12" ry="7" fill="#fff"/><ellipse cx="69" cy="78" rx="12" ry="7" fill="#fff"/><circle cx="60" cy="72" r="5" fill="#e8a0a0"/><circle cx="50" cy="62" r="3" fill="#2a1620"/><circle cx="70" cy="62" r="3" fill="#2a1620"/><path d="M28 54L60 6L92 54Z" fill="#c62f3b"/><rect x="24" y="46" width="72" height="14" rx="7" fill="#fff"/><circle cx="60" cy="7" r="8" fill="#fff"/></svg>';
+  let tree='<svg id="xsTree" viewBox="0 0 200 240"><rect x="90" y="214" width="20" height="22" fill="#6b4226"/><path d="M100 30L40 110H160Z" fill="#1f6b3c"/><path d="M100 70L28 156H172Z" fill="#1b5e35"/><path d="M100 110L16 206H184Z" fill="#17502d"/><path d="M100 8l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="#ffd166" class="xsLt"/>';
+  [[70,90],[130,100],[48,140],[150,150],[34,190],[166,196],[100,184],[110,98]].forEach(p=>{tree+='<circle class="xsLt" cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#fff6c8"/>'});
+  ORN.forEach((o,i)=>{tree+='<circle class="xsOrn" data-i="'+i+'" cx="'+o[1]+'" cy="'+o[2]+'" r="9" fill="'+o[0]+'"/>'});
+  tree+='</svg>';
+  const html='<section id="xmasSpecial"><h2>🎄 Christmas Special 🎄</h2>'+
+   '<div id="xsLock"><p class="sub">Santa ippo vazhiyil aanu... 🛷</p><div style="font-size:5rem">🎅🛷</div><div id="xsCount"></div><p class="sub">Christmas-inu thurakkum</p></div>'+
+   '<div id="xsMain" hidden><p class="sub">Santa vannittundu, Paru! 🎅</p>'+
+   '<div id="xsStage">'+santa+'<button class="xsBtn" id="xsStart">Santa-yodu samsarikkaam 🎅</button><div id="xsBubble" hidden></div><button class="xsBtn" id="xsNext" hidden>Next ➜</button><div id="xsGiftCard" hidden><b>🎁 2026-le Christmas gift</b>Aiden-te oppam ninakku life long happy aayi jeevikkaan pattum 💗</div></div>'+
+   '<h3>Christmas tree 🎄</h3><p class="sub">Ornaments thottu nokku</p>'+tree+'<div id="xsCount2" style="color:#cfa670;margin-top:8px"></div><div id="xsOrnMsg"></div>'+
+   '<h3>Snow globe ❄️</h3><p class="sub">Thottu kuzhakku</p><div id="xsGlobe" role="button" aria-label="Snow globe"><div class="gl"><img class="ph" src="photos/photo18.jpeg" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'ph\',textContent:\'🧸\'}))"><div class="sn"></div></div><div class="gb"></div></div></div></section>';
+  document.getElementById('galleryContainer').insertAdjacentHTML('beforebegin',html);
+  const $=id=>document.getElementById(id);
+  /* santa chat */
+  let li=0,tm=0;
+  function type(t,done){const b=$('xsBubble');b.textContent='';let n=0;clearInterval(tm);tm=setInterval(()=>{b.textContent=t.slice(0,++n);if(n>=t.length){clearInterval(tm);done&&done()}},32)}
+  function line(){$('xsNext').hidden=true;type(LINES[li],()=>{if(li<LINES.length-1){$('xsNext').hidden=false;$('xsNext').textContent='Next ➜'}else end()})}
+  function end(){$('xsGiftCard').hidden=false;rain(40,['🎁','❤️','⭐','🎄','✨']);$('xsGiftCard').scrollIntoView({behavior:'smooth',block:'center'})}
+  $('xsStart').onclick=()=>{$('xsStart').hidden=true;$('xsStage').classList.add('in');$('xsBubble').hidden=false;rain(14,['❄','✨']);line()};
+  $('xsNext').onclick=()=>{li++;line()};
+  /* tree */
+  const found=new Set();
+  document.querySelectorAll('.xsOrn').forEach(o=>o.addEventListener('click',()=>{
+    const i=+o.dataset.i;$('xsOrnMsg').textContent=ORN[i][3];o.classList.add('found');found.add(i);
+    $('xsCount2').textContent=found.size+' / '+ORN.length+' ornaments';
+    const r=o.getBoundingClientRect();for(let n=0;n<6;n++)fx(r.left,r.top,'✨',Math.random()*100-50,-80,1.1);
+    if(found.size===ORN.length){$('xsOrnMsg').textContent+='  Ellaa ornaments-um kandu! 🥹';rain(24,['🎄','💗','⭐'])}}));
+  /* globe */
+  function shake(){const g=$('xsGlobe'),sn=g.querySelector('.sn');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');
+    for(let k=0;k<45;k++){const f=document.createElement('i');f.textContent=k%3?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*10)+'px';f.style.setProperty('--x',(Math.random()*40-20)+'px');f.style.animationDuration=(2.5+Math.random()*2.5)+'s';f.style.animationDelay=(Math.random()*.8)+'s';sn.append(f);setTimeout(()=>f.remove(),6500)}}
+  $('xsGlobe').onclick=shake;
+  /* lock */
+  let opened=false;
+  function tick(){
+    const s=Math.ceil((OPEN-Date.now())/1000);
+    if(s<=0||peek){if(!opened){opened=true;$('xsLock').hidden=true;$('xsMain').hidden=false;setTimeout(shake,600)}return}
+    $('xsCount').textContent=Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h '+Math.floor(s%3600/60)+'m '+s%60+'s';
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
