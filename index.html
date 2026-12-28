@@ -434,28 +434,28 @@
             
             <!-- VIDEOS (Hidden in Public Mode) -->
             <div class="gallery-item secret-video" data-aos="fade-up">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video4.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Our special video moment.</div>
             </div>
 
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="100">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video2.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Another beautiful day.</div>
             </div>
 
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video3.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Just us.</div>
             </div>
 
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video5.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Just us.</div>
@@ -463,7 +463,7 @@
 
             <!-- NEW PRIVATE VIDEO 6 (Hidden in Public Mode) -->
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video6.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Just us.</div>
@@ -471,7 +471,7 @@
 
             <!-- NEW PRIVATE VIDEO 7 (Hidden in Public Mode) -->
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video7.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">Just us.</div>
@@ -479,7 +479,7 @@
 
               <!-- NEW PRIVATE VIDEO 8 (Hidden in Public Mode) -->
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video10.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">gift exchange 💗💎</div>
@@ -488,7 +488,7 @@
 
              <!-- NEW PRIVATE VIDEO 11 (Hidden in Public Mode) -->
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video11.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">when i started to sleep 🧿💗😌</div>
@@ -497,7 +497,7 @@
 
              <!-- NEW PRIVATE VIDEO 12 (Hidden in Public Mode) -->
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video12.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">when i started to sleep 🧿💗😌</div>
@@ -506,7 +506,7 @@
 
              <!-- NEW PRIVATE VIDEO 11 (Hidden in Public Mode) -->
             <div class="gallery-item secret-video" data-aos="fade-up" data-aos-delay="200">
-                <video preload="metadata" controls playsinline>
+                <video preload="none" controls playsinline>
                     <source src="videos/video13.mp4#t=0.1" type="video/mp4">
                 </video>
                 <div class="caption">when i started to sleep 🧿💗😌</div>
@@ -1198,5 +1198,16 @@ document.getElementById('galleryContainer').insertAdjacentHTML('beforebegin','<s
  @media (prefers-reduced-motion:reduce){#chatLink{animation:none}}
 </style>
 <a id="chatLink" href="us.html">💬 Chat</a>
+<script>
+/* videos: screen-nu aduthu ethumbol maathram load; thottaal udane buffer; oru samayam oru video */
+(()=>{const all=[...document.querySelectorAll('video')];
+const warm=(v,level)=>{if(v.preload==='auto'||v.preload===level)return;v.preload=level;if(v.readyState===0&&v.paused&&v.networkState!==2)v.load()};
+if('IntersectionObserver'in window){
+  const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){warm(e.target,'metadata');near.unobserve(e.target)}}),{rootMargin:'300px'});
+  all.forEach(v=>near.observe(v))}else all.forEach(v=>warm(v,'metadata'));
+all.forEach(v=>{
+  v.addEventListener('pointerdown',()=>warm(v,'auto'));
+  v.addEventListener('play',()=>{v.preload='auto';all.forEach(o=>{if(o!==v){o.pause();if(o.preload==='auto')o.preload='metadata'}})})})})();
+</script>
 </body>
 </html>
