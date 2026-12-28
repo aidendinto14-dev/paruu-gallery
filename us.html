@@ -75,7 +75,7 @@ footer>button{font-size:1.4rem;padding:6px;border-radius:50%}
 
 <div id="login"><div class="lc"><h1>Just Us 💗</h1><p>Randaalkkum maathram. Aaranu nee?</p>
  <div class="who"><label><input type="radio" name="w" value="Paruu"><em>🎀</em>Paruu</label><label><input type="radio" name="w" value="Ponnu" checked><em>🧸</em>Ponnu</label></div>
- <input class="pi" id="pass" type="password" placeholder="Nammude secret word" autocomplete="off">
+ 
  <div id="lerr"></div><button class="go" id="enter">Enter 💗</button></div></div>
 
 <div id="lock" hidden><div class="lc"><h1>🔒</h1><p>PIN adikku</p><input class="pi" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><div id="perr"></div></div></div>
@@ -147,14 +147,14 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 /* ---- state ---- */
 let S=lsGet('us_sess',null),peer=null,conn=null,msgs=[],ops=[],partnerOn=false,typing=false,pmood='',mood=lsGet('us_mood',''),netMsg='',lastRx=0,lastTy=0,typeT=0;
 let fastUntil=0,lastTry=0,pHid=false,hidT=0,leader=false,queued=false,stealing=false,wantBusy=false,busyRel=null,idFail=0,lastSeen=0,backoff=2000,connecting=false,replyTo=null,selId=null,pinHash=lsGet('us_pin',null),hiddenAt=0,started=false;
+/* index.html venda: ee file thanne nerittu work cheyyum */
+const KEY='aidenparu';
+if(S&&S.k!==KEY)S=null;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 $('enter').onclick=async()=>{
-  const me=document.querySelector('input[name=w]:checked').value,pass=$('pass').value.trim();
-  if(pass.length<6){$('lerr').textContent='Secret word kuranjathu 6 akshram venam';return}
-  const other=me==='Paruu'?'Ponnu':'Paruu';
-  const id=async n=>'justus-'+(await H('justus|'+pass+'|'+n)).slice(0,24);
-  S={me,other,myId:await id(me),otherId:await id(other)};lsSet('us_sess',S);$('pass').value='';ac();start()};
-$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
+  const me=document.querySelector('input[name=w]:checked').value,other=me==='Paruu'?'Ponnu':'Paruu';
+  const id=async n=>'justus-'+(await H('justus|'+KEY+'|'+n)).slice(0,24);
+  S={me,other,k:KEY,myId:await id(me),otherId:await id(other)};lsSet('us_sess',S);ac();start()};
 function start(){
   if(started)return;started=true;
   $('login').hidden=true;$('app').hidden=false;$('pname').textContent=S.other;$('pav').textContent=ICON[S.other];
@@ -366,7 +366,7 @@ function lockApp(){$('lock').hidden=false;$('pin').value='';$('perr').textConten
 $('pin').addEventListener('input',async e=>{if(e.target.value.length===4){if(await H('pin|'+e.target.value)===pinHash){$('lock').hidden=true;markSeen()}else{$('perr').textContent='Thettaanu';e.target.value=''}}});
 $('mBak').onclick=()=>{const t=msgs.filter(m=>m.f!=='sys').map(m=>'['+new Date(m.ts).toLocaleString()+'] '+m.f+': '+(m.del?'(deleted)':m.t)).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='chat-backup.txt';a.click()};
 $('mClr').onclick=()=>{if(confirm('Ee device-ile chat muzhuvan delete aakum, thirichu kittilla. Urappaano?')&&confirm('Sheriyaayittum urappaano?')){msgs=[];persist();render()}};
-$('mOut').onclick=()=>{if(confirm('Logout cheyyano? (Chat ee device-il thanne irikkum, athe secret word-il veendum login cheythaal kittum)')){try{peer&&peer.destroy()}catch(e){}lsSet('us_sess',null);location.reload()}};
+$('mOut').onclick=()=>{if(confirm('Logout cheyyano? (Chat ee device-il thanne irikkum, veendum athe peru select cheythaal kittum)')){try{peer&&peer.destroy()}catch(e){}lsSet('us_sess',null);location.reload()}};
 addEventListener('pagehide',()=>{if(conn&&conn.open)try{conn.send({k:'pp',h:1})}catch(e){}try{peer&&peer.destroy()}catch(e){}});
 
 /* ---- calls (auto-redial) ---- */
