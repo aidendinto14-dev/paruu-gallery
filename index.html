@@ -1190,5 +1190,13 @@ document.getElementById('galleryContainer').insertAdjacentHTML('beforebegin','<s
   tick();setInterval(tick,1000);
 })();
 </script>
+<style>
+ #chatLink{position:fixed;top:calc(26px + env(safe-area-inset-top));right:12px;z-index:960;display:none;align-items:center;gap:6px;background:#d48e8e;color:#2a1620;text-decoration:none;font:400 1rem 'Outfit',sans-serif;padding:9px 18px;border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 18px rgba(212,142,142,.4);animation:clPulse 2.4s ease-in-out infinite;cursor:pointer!important}
+ .opened #chatLink{display:flex}
+ .public-mode #chatLink{display:none!important}
+ @keyframes clPulse{50%{transform:scale(1.06)}}
+ @media (prefers-reduced-motion:reduce){#chatLink{animation:none}}
+</style>
+<a id="chatLink" href="us.html">💬 Chat</a>
 </body>
 </html>
