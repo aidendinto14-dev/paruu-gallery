@@ -146,7 +146,7 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 
 /* ---- state ---- */
 let S=lsGet('us_sess',null),peer=null,conn=null,msgs=[],ops=[],partnerOn=false,typing=false,pmood='',mood=lsGet('us_mood',''),netMsg='',lastRx=0,lastTy=0,typeT=0;
-let pHid=false,hidT=0,leader=false,queued=false,stealing=false,wantBusy=false,busyRel=null,idFail=0,lastSeen=0,backoff=2000,connecting=false,replyTo=null,selId=null,pinHash=lsGet('us_pin',null),hiddenAt=0,started=false;
+let fastUntil=0,lastTry=0,pHid=false,hidT=0,leader=false,queued=false,stealing=false,wantBusy=false,busyRel=null,idFail=0,lastSeen=0,backoff=2000,connecting=false,replyTo=null,selId=null,pinHash=lsGet('us_pin',null),hiddenAt=0,started=false;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 $('enter').onclick=async()=>{
   const me=document.querySelector('input[name=w]:checked').value,pass=$('pass').value.trim();
@@ -159,8 +159,9 @@ function start(){
   if(started)return;started=true;
   $('login').hidden=true;$('app').hidden=false;$('pname').textContent=S.other;$('pav').textContent=ICON[S.other];
   lastSeen=lsGet('us_ls_'+S.myId,0);sync();render();updSnd();updPin();updStatus();
-  if(navigator.locks){hold({});if(!document.hidden)takeOver()}else{leader=true;boot()}
-  setInterval(()=>setTimeout(connectPartner,Math.random()*1200),3000);
+  fastUntil=Date.now()+20000;
+  if(navigator.locks){if(document.hidden)hold({});else takeOver()}else{leader=true;boot()}
+  setInterval(()=>{if(Date.now()<fastUntil||Date.now()-lastTry>4000)connectPartner()},1000);
   setInterval(()=>{heartbeat();if(leader)updStatus()},3000);
   setInterval(()=>{if(conn&&conn.open){flush();flushOps()}},6000)}
 if(S&&S.myId){start();if(pinHash)lockApp()}
@@ -192,7 +193,7 @@ function hold(o){
 async function takeOver(){
   if(leader||stealing||!started||!navigator.locks)return;
   stealing=true;
-  try{const q=await navigator.locks.query();if(q.held.some(l=>l.name===callLock())){stealing=false;return}hold({steal:true})}catch(e){stealing=false}}
+  try{const q=await navigator.locks.query();if(q.held.some(l=>l.name===callLock())){stealing=false;return}if(leader){stealing=false;return}hold({steal:true})}catch(e){stealing=false}}
 function release(){
   if(!leader)return;leader=false;
   if(cctx||call||incoming)fullEnd(true);
@@ -207,7 +208,11 @@ function retry(){const p=peer;setTimeout(()=>{if(!leader||p!==peer)return;if(!p|
 function boot(){
   if(!leader)return;
   const old=peer;peer=null;try{old&&old.destroy()}catch(e){}
-  const p=peer=new Peer(S.myId,{config:{iceServers:ICE},debug:0});
+  let tok=navigator.locks?lsGet('us_tok',null):null;if(!tok){tok=uid()+uid();lsSet('us_tok',tok)}
+  const p=peer=new Peer(S.myId,{token:tok,config:{iceServers:ICE},debug:0});
+  /* same token-il thirichu varumbol server 'OPEN' ayakkilla: socket thurannu 1s-il error illenkil ready aayi kanakkaakkum */
+  let up=0;const w=setInterval(()=>{if(p!==peer||p.destroyed||p.open){clearInterval(w);return}
+    if(!p.disconnected&&p.socket._wsOpen()){if(!up)up=Date.now();else if(Date.now()-up>1000){clearInterval(w);p._open=true;p._lastServerId=p.id;p.emit('open',p.id)}}else up=0},200);
   p.on('open',()=>{if(p!==peer)return;backoff=2000;idFail=0;updStatus();connectPartner()});
   p.on('connection',c=>{if(p!==peer)return;c._by='other';attach(c)});
   p.on('call',c=>{if(p===peer)onCall(c)});
@@ -215,7 +220,7 @@ function boot(){
   p.on('close',()=>{if(p===peer)retry()});
   p.on('error',e=>{
     if(p!==peer)return;
-    if(e.type==='unavailable-id'){idFail++;backoff=2000;updStatus()}
+    if(e.type==='unavailable-id'){idFail++;backoff=500;updStatus()}
     else if(e.type==='peer-unavailable'){
       if(cctx&&cctx.reconnecting&&cctx.role==='caller'){dropCallObj();scheduleRedial(3000)}
       else if(call&&!connected){toast(S.other+' ippo online alla');fullEnd()}}
@@ -224,8 +229,14 @@ function boot(){
 addEventListener('online',()=>{backoff=2000;if(!leader)return;if(!peer||peer.destroyed)boot();else if(peer.disconnected)try{peer.reconnect()}catch(e){}});
 function connectPartner(){
   if(!leader||!peer||!peer.open||(conn&&conn.open)||connecting)return;
-  connecting=true;setTimeout(()=>connecting=false,3500);
+  connecting=true;lastTry=Date.now();setTimeout(()=>connecting=false,2500);
   try{const c=peer.connect(S.otherId,{reliable:true});c._by='me';attach(c)}catch(e){}}
+function resume(){
+  if(!leader)return;const t=Date.now(),away=hiddenAt?t-hiddenAt:0;fastUntil=t+20000;
+  if(!peer||peer.destroyed){boot();return}
+  if(peer.disconnected)try{peer.reconnect()}catch(e){}
+  if(!(conn&&conn.open)){if(away>30000&&!cctx&&!incoming)boot();else connectPartner();return}
+  ping();setTimeout(()=>{if(!leader||document.hidden||lastRx>=t||cctx||incoming)return;dropConn();boot()},1500)}
 function dropConn(){const c=conn;conn=null;try{c&&c.close()}catch(e){}partnerOn=false;typing=false;updStatus()}
 const amHidden=()=>document.hidden||!$('lock').hidden;
 function ping(k){if(conn&&conn.open)try{conn.send({k:k||'p',h:amHidden()?1:0})}catch(e){}}
@@ -330,9 +341,8 @@ document.addEventListener('visibilitychange',()=>{
   clearTimeout(hidT);
   if(document.hidden){hiddenAt=Date.now();hidT=setTimeout(ping,2500);return}
   if(pinHash&&hiddenAt&&Date.now()-hiddenAt>60000)lockApp();
-  takeOver();ping();
-  if(leader&&peer&&peer.disconnected)try{peer.reconnect()}catch(e){}
-  connectPartner();markSeen()});
+  takeOver();resume();markSeen()});
+addEventListener('pageshow',e=>{if(e.persisted)resume()});
 addEventListener('focus',()=>{takeOver();markSeen()});
 document.addEventListener('pointerdown',()=>takeOver());
 addEventListener('storage',e=>{
