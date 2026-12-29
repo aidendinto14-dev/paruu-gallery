@@ -76,6 +76,8 @@ footer>button{font-size:1.4rem;padding:6px;border-radius:50%}
 #call.mini #cav .big{font-size:3rem}#call.mini #cinfo{top:auto;bottom:6px;font-size:.75rem}
 #tMin{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);font-size:1.3rem;z-index:2}
 #lv.back{transform:none}
+#kick{position:fixed;inset:0;z-index:2000;background:#0f0e11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;color:#f4f0ec}
+#kick[hidden]{display:none}#kick button{background:#d48e8e;color:#2a1620;border:0;border-radius:24px;padding:13px 26px;font:inherit;font-size:1rem;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:8px 18px;z-index:80;font-size:.9rem}
 .fx{position:fixed;pointer-events:none;z-index:90;animation:fx var(--t) ease-in forwards}@keyframes fx{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 </style></head><body>
@@ -145,14 +147,22 @@ function hearts(){for(let k=0;k<36;k++)setTimeout(()=>fx(Math.random()*innerWidt
 
 /* ---- notification ---- */
 const PUSH='https://us-push.aidendinto14.workers.dev';
-const post=(path,o)=>fetch(PUSH+path,{method:'POST',body:JSON.stringify({k:KEY,...o})});
+const post=(path,o)=>fetch(PUSH+path,{method:'POST',keepalive:true,body:JSON.stringify({k:KEY,...o})});
 const lastNtf={msg:0,call:0};
+/* 5s kazhinj nokkum: Ponnu chat screen-il jeevanode undenkil (aa 5s-il signal vannu) ayakkilla */
+let pend={};
 function notifyPonnu(type){
-  if(S.me!=='Paruu')return;
-  if((!pHid&&Date.now()-lsGet('us_ls_'+S.myId,0)<10000)||Date.now()-lastNtf[type]<(type==='call'?20000:60000))return;
+  if(S.me!=='Paruu'||pend[type])return;
+  pend[type]=setTimeout(()=>sendPush(type),5000)}
+function sendPush(type){
+  clearTimeout(pend[type]);delete pend[type];
+  if(conn&&conn.open&&!pHid&&Date.now()-lastRx<4500)return;
+  if(Date.now()-lastNtf[type]<(type==='call'?20000:60000))return;
   lastNtf[type]=Date.now();
   const fail=w=>{lastNtf[type]=0;toast('Notification poyilla: '+w)};
   post('/send',{type}).then(r=>r.ok?toast('Ponnu-ne ariyichu 🔔'):fail(r.status===404?'Ponnu notification on aakkiyittilla':r.status)).catch(()=>fail('net'))}
+/* message ayach udane app vittaal, kaathirikkaathe ippo thanne */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(pend).forEach(sendPush)});
 
 /* Ponnu-inte phone: push subscribe */
 const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
@@ -186,7 +196,7 @@ document.addEventListener('pointerdown',()=>ac(),{once:true});
 
 /* ---- state ---- */
 let S=lsGet('us_sess',null),peer=null,conn=null,msgs=[],ops=[],partnerOn=false,typing=false,pmood='',mood=lsGet('us_mood',''),netMsg='',lastRx=0,lastTy=0,typeT=0;
-let fastUntil=0,lastTry=0,pHid=false,hidT=0,leader=false,queued=false,stealing=false,wantBusy=false,busyRel=null,idFail=0,lastSeen=0,backoff=2000,connecting=false,replyTo=null,selId=null,pinHash=lsGet('us_pin',null),hiddenAt=0,started=false;
+let kicked=false,fastUntil=0,lastTry=0,pHid=false,hidT=0,leader=false,queued=false,stealing=false,wantBusy=false,busyRel=null,idFail=0,lastSeen=0,backoff=2000,connecting=false,replyTo=null,selId=null,pinHash=lsGet('us_pin',null),hiddenAt=0,started=false;
 /* index.html venda: ee file thanne nerittu work cheyyum */
 const KEY='aidenparu';
 if(S&&S.k!==KEY)S=null;
@@ -203,7 +213,7 @@ function start(){
   $('login').hidden=true;$('app').hidden=false;$('pname').textContent=S.other;$('pav').textContent=ICON[S.other];
   lastSeen=lsGet('us_ls_'+S.myId,0);sync();render();updSnd();updPin();updStatus();
   fastUntil=Date.now()+20000;
-  if(navigator.locks){if(document.hidden)hold({});else takeOver()}else{leader=true;boot()}
+  if(navigator.locks){if(document.hidden)hold({});else takeOver()/* puthiya tab aanu jayikkunnath */}else{leader=true;boot()}
   setInterval(()=>{if(Date.now()<fastUntil||Date.now()-lastTry>4000)connectPartner()},1000);
   setInterval(()=>{heartbeat();if(leader)updStatus()},3000);
   setInterval(()=>{if(conn&&conn.open){flush();flushOps()}},6000)}
@@ -233,11 +243,19 @@ function callLock(){return'us_call_'+S.myId}
 function hold(o){
   if(!o.steal){if(queued)return;queued=true}
   navigator.locks.request(netLock(),o,()=>{if(!o.steal)queued=false;stealing=false;leader=true;sync();render();boot();return new Promise(()=>{})})
-    .catch(()=>{stealing=false;release();hold({})})}
+    .catch(()=>{stealing=false;kick()})}
+/* oru tab maathram: puthiyathu varumbol pazhayathu logout screen */
+
+function showKick(text,btn){
+  let k=$('kick');if(!k){k=document.createElement('div');k.id='kick';k.innerHTML='<div style="font-size:3rem">🔒</div><p></p><button></button>';document.body.append(k)}
+  k.querySelector('p').textContent=text;const b=k.querySelector('button');b.hidden=!btn;b.textContent=btn||'';b.onclick=useHere;k.hidden=false}
+function hideKick(){const k=$('kick');if(k)k.hidden=true}
+function kick(){kicked=true;release();showKick('Ee chat vere tab-il thurannu. Ivide logout aayi.','Ivide use cheyyuka');try{window.close()}catch(e){}}
+function useHere(){kicked=false;hideKick();takeOver()}
 async function takeOver(){
-  if(leader||stealing||!started||!navigator.locks)return;
+  if(kicked||leader||stealing||!started||!navigator.locks)return;
   stealing=true;
-  try{const q=await navigator.locks.query();if(q.held.some(l=>l.name===callLock())){stealing=false;return}if(leader){stealing=false;return}hold({steal:true})}catch(e){stealing=false}}
+  try{const q=await navigator.locks.query();if(q.held.some(l=>l.name===callLock())){stealing=false;kicked=true;showKick('Vere tab-il call nadakkunnu. Call kazhinj thaazhe thottaal ivide use cheyyaam.','Ivide use cheyyuka');return}if(leader){stealing=false;return}hold({steal:true})}catch(e){stealing=false}}
 function release(){
   if(!leader)return;leader=false;
   if(cctx||call||incoming)fullEnd(true);
@@ -256,15 +274,15 @@ function boot(){
   const p=peer=new Peer(S.myId,{token:tok,config:{iceServers:ICE},debug:0});
   /* same token-il thirichu varumbol server 'OPEN' ayakkilla: socket thurannu 1s-il error illenkil ready aayi kanakkaakkum */
   let up=0;const w=setInterval(()=>{if(p!==peer||p.destroyed||p.open){clearInterval(w);return}
-    if(!p.disconnected&&p.socket._wsOpen()){if(!up)up=Date.now();else if(Date.now()-up>1000){clearInterval(w);p._open=true;p._lastServerId=p.id;p.emit('open',p.id)}}else up=0},200);
-  p.on('open',()=>{if(p!==peer)return;backoff=2000;idFail=0;updStatus();connectPartner()});
+    if(!p.disconnected&&p.socket._wsOpen()){if(!up)up=Date.now();else if(Date.now()-up>1000){clearInterval(w);p._open=true;p._faked=true;p._lastServerId=p.id;p.emit('open',p.id);setTimeout(()=>{if(p===peer&&p.open){idFail=0;if(!kicked)hideKick()}},4000)}}else up=0},200);
+  p.on('open',()=>{if(p!==peer)return;backoff=2000;if(!p._faked){idFail=0;if(!kicked)hideKick()}updStatus();connectPartner()});
   p.on('connection',c=>{if(p!==peer)return;c._by='other';attach(c)});
   p.on('call',c=>{if(p===peer)onCall(c)});
   p.on('disconnected',()=>{if(p===peer&&!p.destroyed)retry()});
   p.on('close',()=>{if(p===peer)retry()});
   p.on('error',e=>{
     if(p!==peer)return;
-    if(e.type==='unavailable-id'){idFail++;backoff=500;updStatus()}
+    if(e.type==='unavailable-id'){idFail++;backoff=1500;updStatus();if(idFail>2)showKick('"'+S.me+'" vere browser-ilo phone-ilo open aanu. Athu close cheyy, ivide thaane connect aakum.')}
     else if(e.type==='peer-unavailable'){
       if(cctx&&cctx.reconnecting&&cctx.role==='caller'){dropCallObj();scheduleRedial(3000)}
       else if(call&&!connected){toast(S.other+' ippo online alla');fullEnd()}}
@@ -290,7 +308,7 @@ function attach(c){
     const pref=(S.myId<S.otherId)?'me':'other',old=conn;
     /* randu perum orumichu connect cheythaal maathram pref nokkum; allenkil puthiya connection aanu sheri */
     if(old&&old.open&&old!==c&&c._by!==old._by&&Date.now()-old._at<4000&&c._by!==pref){try{c.close()}catch(e){}return}
-    conn=c;c._at=Date.now();if(old&&old!==c)try{old.close()}catch(e){}
+    conn=c;c._at=Date.now();idFail=0;if(!kicked)hideKick();if(old&&old!==c)try{old.close()}catch(e){}
     lastRx=Date.now();partnerOn=true;ping();
     sync();flush();flushOps();try{c.send({k:'mood',v:mood})}catch(e){}markSeen();updStatus()});
   c.on('data',d=>{if(c===conn)onData(d)});
@@ -383,7 +401,7 @@ $('bEmo').onclick=()=>{$('emo').hidden=!$('emo').hidden};
 /* visibility */
 document.addEventListener('visibilitychange',()=>{
   clearTimeout(hidT);
-  if(document.hidden){hiddenAt=Date.now();hidT=setTimeout(ping,2500);return}
+  if(document.hidden){hiddenAt=Date.now();ping();return}
   if(pinHash&&hiddenAt&&Date.now()-hiddenAt>60000)lockApp();
   takeOver();resume();markSeen()});
 addEventListener('pageshow',e=>{if(e.persisted)resume()});
