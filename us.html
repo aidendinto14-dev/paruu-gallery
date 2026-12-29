@@ -145,14 +145,22 @@ function hearts(){for(let k=0;k<36;k++)setTimeout(()=>fx(Math.random()*innerWidt
 
 /* ---- notification ---- */
 const PUSH='https://us-push.aidendinto14.workers.dev';
-const post=(path,o)=>fetch(PUSH+path,{method:'POST',body:JSON.stringify({k:KEY,...o})});
+const post=(path,o)=>fetch(PUSH+path,{method:'POST',keepalive:true,body:JSON.stringify({k:KEY,...o})});
 const lastNtf={msg:0,call:0};
+/* 5s kazhinj nokkum: Ponnu chat screen-il jeevanode undenkil (aa 5s-il signal vannu) ayakkilla */
+let pend={};
 function notifyPonnu(type){
-  if(S.me!=='Paruu')return;
-  if((!pHid&&Date.now()-lsGet('us_ls_'+S.myId,0)<10000)||Date.now()-lastNtf[type]<(type==='call'?20000:60000))return;
+  if(S.me!=='Paruu'||pend[type])return;
+  pend[type]=setTimeout(()=>sendPush(type),5000)}
+function sendPush(type){
+  clearTimeout(pend[type]);delete pend[type];
+  if(conn&&conn.open&&!pHid&&Date.now()-lastRx<4500)return;
+  if(Date.now()-lastNtf[type]<(type==='call'?20000:60000))return;
   lastNtf[type]=Date.now();
   const fail=w=>{lastNtf[type]=0;toast('Notification poyilla: '+w)};
   post('/send',{type}).then(r=>r.ok?toast('Ponnu-ne ariyichu 🔔'):fail(r.status===404?'Ponnu notification on aakkiyittilla':r.status)).catch(()=>fail('net'))}
+/* message ayach udane app vittaal, kaathirikkaathe ippo thanne */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(pend).forEach(sendPush)});
 
 /* Ponnu-inte phone: push subscribe */
 const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
@@ -383,7 +391,7 @@ $('bEmo').onclick=()=>{$('emo').hidden=!$('emo').hidden};
 /* visibility */
 document.addEventListener('visibilitychange',()=>{
   clearTimeout(hidT);
-  if(document.hidden){hiddenAt=Date.now();hidT=setTimeout(ping,2500);return}
+  if(document.hidden){hiddenAt=Date.now();ping();return}
   if(pinHash&&hiddenAt&&Date.now()-hiddenAt>60000)lockApp();
   takeOver();resume();markSeen()});
 addEventListener('pageshow',e=>{if(e.persisted)resume()});
