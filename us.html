@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f0e11">
 <title>Notes</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Us">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Outfit:wght@300;400&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f0e11;--tx:#f4f0ec;--mu:#a09d9a;--rose:#d48e8e;--gold:#cfa670;--card:#1a181d}
@@ -88,7 +90,7 @@ footer>button{font-size:1.4rem;padding:6px;border-radius:50%}
 <div id="app" hidden>
  <header><div class="pn"><span class="av0" id="pav"></span><div><b id="pname"></b><small><span id="dot"></span><span id="pstat">Connecting…</span></small></div></div>
   <div class="acts"><button id="bVoice" aria-label="Voice call">📞</button><button id="bVideo" aria-label="Video call">🎥</button><button id="bMenu" aria-label="Menu">⋯</button></div></header>
- <div id="menu" hidden><button id="mSnd"></button><button id="mMood">🙂 Mood set cheyyuka</button><button id="mPin"></button><button id="mBak">💾 Chat backup (download)</button><button id="mClr">🗑 Chat clear cheyyuka</button><button id="mNtf" hidden>📲 Notification setup</button><button id="mOut">🚪 Logout</button></div>
+ <div id="menu" hidden><button id="mSnd"></button><button id="mMood">🙂 Mood set cheyyuka</button><button id="mPin"></button><button id="mBak">💾 Chat backup (download)</button><button id="mClr">🗑 Chat clear cheyyuka</button><button id="mNtf" hidden>🔔 Notification on aakku</button><button id="mOut">🚪 Logout</button></div>
  <div id="banner" hidden></div>
  <main id="msgs"></main>
  <div id="tyb" hidden aria-label="typing"><i></i><i></i><i></i></div>
@@ -141,19 +143,38 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function fx(x,y,ch,dx,dy,t){const s=document.createElement('span');s.className='fx';s.textContent=ch;s.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+(16+Math.random()*18)+'px;--x:'+dx+'px;--y:'+dy+'px;--t:'+t+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),t*1000)}
 function hearts(){for(let k=0;k<36;k++)setTimeout(()=>fx(Math.random()*innerWidth,-20,['💗','💖','🤍','✨'][k%4],Math.random()*120-60,innerHeight+40,3.5),k*70);if(snd&&navigator.vibrate)try{navigator.vibrate([120,80,120,80,200])}catch(e){}}
 
-/* ---- notification (ntfy) ---- */
-/* randu phone-um ore topic thaane kandupidikkum, kaimaarenda */
-let TOPIC='';
-let lastNtf=0;
-function notifyPonnu(text){
-  if(S.me!=='Paruu'||!TOPIC)return;
-  if((!pHid&&Date.now()-lsGet('us_ls_'+S.myId,0)<10000)||Date.now()-lastNtf<60000)return;
-  lastNtf=Date.now();
-  const fail=w=>{lastNtf=0;toast('Notification poyilla: '+w)};
-  /* browser-il nerittu thurakkunna athe link; fetch thadanjaal image request vazhi */
-  const u='https://ntfy.sh/'+TOPIC+'/publish?message='+encodeURIComponent(text);
-  fetch(u,{mode:'no-cors',cache:'no-store'}).then(()=>toast('Ponnu-ne ariyichu 🔔'))
-    .catch(()=>{new Image().src=u+'&x='+Date.now();toast('Notification vere vazhi ayachu')})}
+/* ---- notification ---- */
+const PUSH='https://us-push.aidendinto14.workers.dev';
+const post=(path,o)=>fetch(PUSH+path,{method:'POST',body:JSON.stringify({k:KEY,...o})});
+const lastNtf={msg:0,call:0};
+function notifyPonnu(type){
+  if(S.me!=='Paruu')return;
+  if((!pHid&&Date.now()-lsGet('us_ls_'+S.myId,0)<10000)||Date.now()-lastNtf[type]<(type==='call'?20000:60000))return;
+  lastNtf[type]=Date.now();
+  const fail=w=>{lastNtf[type]=0;toast('Notification poyilla: '+w)};
+  post('/send',{type}).then(r=>r.ok?toast('Ponnu-ne ariyichu 🔔'):fail(r.status===404?'Ponnu notification on aakkiyittilla':r.status)).catch(()=>fail('net'))}
+
+/* Ponnu-inte phone: push subscribe */
+const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+let pushKey=null,swReg=null;
+async function preparePush(){
+  if(!canPush())return;
+  try{swReg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    pushKey=(await(await fetch(PUSH+'/key')).json()).key;
+    if(Notification.permission==='granted')await subscribePush()}catch(e){console.warn(e)}}
+async function subscribePush(){
+  const raw=Uint8Array.from(atob(pushKey.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const sub=await swReg.pushManager.getSubscription()||await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
+  const r=await post('/sub',{sub:sub.toJSON()});if(!r.ok)throw new Error('server '+r.status);
+  $('mNtf').textContent='🔔 Notification test'}
+async function enablePush(){
+  if(!canPush()){alert('iPhone-il: Safari > Share > Add to Home Screen cheyth, aa icon-il ninn thurakk (iOS 16.4+)');return}
+  if(!swReg||!pushKey){toast('Ready aakunnu, onnu koodi thott nokk');preparePush();return}
+  try{
+    if(await Notification.requestPermission()!=='granted'){alert('Settings > Notifications > Us > Allow cheyy');return}
+    await subscribePush();
+    const r=await post('/send',{type:'msg'});toast(r.ok?'Test notification ayachu 🔔':'Test poyilla: '+r.status)
+  }catch(e){alert('Notification on aayilla: '+e.message)}}
 
 /* ---- sound ---- */
 let ctx=null,ringT=0,snd=lsGet('us_snd',true);
@@ -177,7 +198,7 @@ $('enter').onclick=async()=>{
   S={me,other,k:KEY,myId:await id(me),otherId:await id(other)};lsSet('us_sess',S);ac();start()};
 function start(){
   if(started)return;started=true;
-  H('ntfy|'+KEY).then(h=>TOPIC='us-'+h.slice(0,18));
+  if(S.me==='Ponnu')preparePush();
   if(S.me==='Paruu'){lsSet('us_fix','Paruu');$('mOut').hidden=true}else $('mNtf').hidden=false;
   $('login').hidden=true;$('app').hidden=false;$('pname').textContent=S.other;$('pav').textContent=ICON[S.other];
   lastSeen=lsGet('us_ls_'+S.myId,0);sync();render();updSnd();updPin();updStatus();
@@ -313,7 +334,7 @@ function send(extra){
   const t=extra&&extra.x==='miss'?'💗 Miss you!':$('inp').value.trim();if(!t)return;
   sync();const m={id:uid(),f:S.me,t,ts:Date.now(),st:'q'};
   if(extra&&extra.x)m.x=extra.x;else if(replyTo){m.rp={id:replyTo.id,t:replyTo.t.slice(0,60)}}
-  msgs.push(m);if(!extra){$('inp').value='';$('inp').style.height='auto';setReply(null)}persist();render();stopTy();flush();notifyPonnu('Paruu message ayachu 💗')}
+  msgs.push(m);if(!extra){$('inp').value='';$('inp').style.height='auto';setReply(null)}persist();render();stopTy();flush();notifyPonnu('msg')}
 function stopTy(){lastTy=0;if(conn&&conn.open)try{conn.send({k:'ty',v:0})}catch(e){}}
 function flush(){
   if(!(conn&&conn.open))return;sync();
@@ -387,8 +408,7 @@ $('mPin').onclick=async()=>{
   pinHash=await H('pin|'+p);lsSet('us_pin',pinHash);updPin();toast('PIN set aayi 🔒')};
 function lockApp(){$('lock').hidden=false;$('pin').value='';$('perr').textContent=''}
 $('pin').addEventListener('input',async e=>{if(e.target.value.length===4){if(await H('pin|'+e.target.value)===pinHash){$('lock').hidden=true;markSeen()}else{$('perr').textContent='Thettaanu';e.target.value=''}}});
-$('mNtf').onclick=()=>{const t=TOPIC;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
-  prompt('1) App Store-il ninn "ntfy" install cheyy  2) + thottu ee topic paste cheyth Subscribe cheyy',t)};
+$('mNtf').onclick=enablePush;
 $('mBak').onclick=()=>{const t=msgs.filter(m=>m.f!=='sys').map(m=>'['+new Date(m.ts).toLocaleString()+'] '+m.f+': '+(m.del?'(deleted)':m.t)).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='chat-backup.txt';a.click()};
 $('mClr').onclick=()=>{if(confirm('Ee device-ile chat muzhuvan delete aakum, thirichu kittilla. Urappaano?')&&confirm('Sheriyaayittum urappaano?')){msgs=[];persist();render()}};
 $('mOut').onclick=()=>{if(confirm('Logout cheyyano? (Chat ee device-il thanne irikkum, veendum athe peru select cheythaal kittum)')){try{peer&&peer.destroy()}catch(e){}lsSet('us_sess',null);location.reload()}};
@@ -417,7 +437,7 @@ function stopLocal(){if(local){local.getTracks().forEach(t=>t.stop());local=null
 function dropCallObj(){clearTimeout(callT);const c=call;call=null;connected=false;if(c){try{c.close()}catch(e){}}if(!(cctx&&cctx.reconnecting))stopLocal();$('rv').srcObject=null;$('lv').srcObject=null}
 async function startCall(video){
   if(call||incoming||cctx)return;if(!peer||!peer.open){toast(leader?'Connect aakunnu, onnu wait cheyy':'Vere tab-il call nadakkunnu');return}
-  busy(true);cctx={video,role:'caller',tries:0,reconnecting:false};notifyPonnu('Paruu vilikkunnu 📞');await dial()}
+  busy(true);cctx={video,role:'caller',tries:0,reconnecting:false};notifyPonnu('call');await dial()}
 async function dial(){
   if(!cctx)return;
   try{if(!alive()){stopLocal();local=await media(cctx.video)}}catch(e){toast('Camera/mic permission allow cheyy');fullEnd(true);return}
