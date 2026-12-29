@@ -142,13 +142,15 @@ function fx(x,y,ch,dx,dy,t){const s=document.createElement('span');s.className='
 function hearts(){for(let k=0;k<36;k++)setTimeout(()=>fx(Math.random()*innerWidth,-20,['💗','💖','🤍','✨'][k%4],Math.random()*120-60,innerHeight+40,3.5),k*70);if(snd&&navigator.vibrate)try{navigator.vibrate([120,80,120,80,200])}catch(e){}}
 
 /* ---- notification (ntfy) ---- */
-function myTopic(){let t=lsGet('us_topic',null);if(!t){const a=crypto.getRandomValues(new Uint8Array(9));t='us-'+[...a].map(x=>x.toString(16).padStart(2,'0')).join('');lsSet('us_topic',t)}return t}
+/* randu phone-um ore topic thaane kandupidikkum, kaimaarenda */
+let TOPIC='';
 let lastNtf=0;
 function notifyPonnu(text){
-  if(S.me!=='Paruu')return;const t=lsGet('us_ntf',null);
-  if(!t||(!pHid&&Date.now()-lsGet('us_ls_'+S.myId,0)<10000)||Date.now()-lastNtf<60000)return;
+  if(S.me!=='Paruu'||!TOPIC)return;
+  if((!pHid&&Date.now()-lsGet('us_ls_'+S.myId,0)<10000)||Date.now()-lastNtf<60000)return;
   lastNtf=Date.now();
-  try{fetch('https://ntfy.sh/'+t,{method:'POST',body:text}).catch(()=>{lastNtf=0})}catch(e){lastNtf=0}}
+  const fail=w=>{lastNtf=0;toast('Notification poyilla: '+w)};
+  fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:text}).then(r=>r.ok?toast('Ponnu-ne ariyichu 🔔'):fail(r.status)).catch(()=>fail('net'))}
 
 /* ---- sound ---- */
 let ctx=null,ringT=0,snd=lsGet('us_snd',true);
@@ -172,6 +174,7 @@ $('enter').onclick=async()=>{
   S={me,other,k:KEY,myId:await id(me),otherId:await id(other)};lsSet('us_sess',S);ac();start()};
 function start(){
   if(started)return;started=true;
+  H('ntfy|'+KEY).then(h=>TOPIC='us-'+h.slice(0,18));
   if(S.me==='Paruu'){lsSet('us_fix','Paruu');$('mOut').hidden=true}else $('mNtf').hidden=false;
   $('login').hidden=true;$('app').hidden=false;$('pname').textContent=S.other;$('pav').textContent=ICON[S.other];
   lastSeen=lsGet('us_ls_'+S.myId,0);sync();render();updSnd();updPin();updStatus();
@@ -264,7 +267,7 @@ function attach(c){
     /* randu perum orumichu connect cheythaal maathram pref nokkum; allenkil puthiya connection aanu sheri */
     if(old&&old.open&&old!==c&&c._by!==old._by&&Date.now()-old._at<4000&&c._by!==pref){try{c.close()}catch(e){}return}
     conn=c;c._at=Date.now();if(old&&old!==c)try{old.close()}catch(e){}
-    lastRx=Date.now();partnerOn=true;ping();if(S.me==='Ponnu')try{c.send({k:'nt',t:myTopic()})}catch(e){}
+    lastRx=Date.now();partnerOn=true;ping();
     sync();flush();flushOps();try{c.send({k:'mood',v:mood})}catch(e){}markSeen();updStatus()});
   c.on('data',d=>{if(c===conn)onData(d)});
   const gone=()=>{if(conn===c){conn=null;partnerOn=false;typing=false;updStatus()}};c.on('close',gone);c.on('error',gone)}
@@ -274,7 +277,6 @@ function onData(d){
   if(!pHid){lastSeen=Date.now();lsSet('us_ls_'+S.myId,lastSeen)}
   if(d.k==='p'){ping('pp');updStatus();return}
   if(d.k==='pp'){updStatus();return}
-  if(d.k==='nt'){if(S.me==='Paruu'&&/^us-[0-9a-f]{18}$/.test(d.t))lsSet('us_ntf',d.t);return}
   sync();
   if(d.k==='m'&&d.m&&typeof d.m.t==='string'&&d.m.id){
     typing=false;updStatus();
@@ -382,8 +384,8 @@ $('mPin').onclick=async()=>{
   pinHash=await H('pin|'+p);lsSet('us_pin',pinHash);updPin();toast('PIN set aayi 🔒')};
 function lockApp(){$('lock').hidden=false;$('pin').value='';$('perr').textContent=''}
 $('pin').addEventListener('input',async e=>{if(e.target.value.length===4){if(await H('pin|'+e.target.value)===pinHash){$('lock').hidden=true;markSeen()}else{$('perr').textContent='Thettaanu';e.target.value=''}}});
-$('mNtf').onclick=()=>{const t=myTopic();try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
-  prompt('1) App Store-il ninn "ntfy" install cheyy  2) + thottu ee topic paste cheyth Subscribe cheyy  3) Randu appum orikkal orumichu online aakanam',t)};
+$('mNtf').onclick=()=>{const t=TOPIC;try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
+  prompt('1) App Store-il ninn "ntfy" install cheyy  2) + thottu ee topic paste cheyth Subscribe cheyy',t)};
 $('mBak').onclick=()=>{const t=msgs.filter(m=>m.f!=='sys').map(m=>'['+new Date(m.ts).toLocaleString()+'] '+m.f+': '+(m.del?'(deleted)':m.t)).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='chat-backup.txt';a.click()};
 $('mClr').onclick=()=>{if(confirm('Ee device-ile chat muzhuvan delete aakum, thirichu kittilla. Urappaano?')&&confirm('Sheriyaayittum urappaano?')){msgs=[];persist();render()}};
 $('mOut').onclick=()=>{if(confirm('Logout cheyyano? (Chat ee device-il thanne irikkum, veendum athe peru select cheythaal kittum)')){try{peer&&peer.destroy()}catch(e){}lsSet('us_sess',null);location.reload()}};
