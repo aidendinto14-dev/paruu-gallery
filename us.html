@@ -150,7 +150,10 @@ function notifyPonnu(text){
   if((!pHid&&Date.now()-lsGet('us_ls_'+S.myId,0)<10000)||Date.now()-lastNtf<60000)return;
   lastNtf=Date.now();
   const fail=w=>{lastNtf=0;toast('Notification poyilla: '+w)};
-  fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:text}).then(r=>r.ok?toast('Ponnu-ne ariyichu 🔔'):fail(r.status)).catch(()=>fail('net'))}
+  /* browser-il nerittu thurakkunna athe link; fetch thadanjaal image request vazhi */
+  const u='https://ntfy.sh/'+TOPIC+'/publish?message='+encodeURIComponent(text);
+  fetch(u,{mode:'no-cors',cache:'no-store'}).then(()=>toast('Ponnu-ne ariyichu 🔔'))
+    .catch(()=>{new Image().src=u+'&x='+Date.now();toast('Notification vere vazhi ayachu')})}
 
 /* ---- sound ---- */
 let ctx=null,ringT=0,snd=lsGet('us_snd',true);
