@@ -1216,5 +1216,16 @@ book.addEventListener('click',e=>{if(moved||e.target.closest('video'))return;con
 upd();
 })();
 </script>
+<!-- flip book lock: 1 Jan 12:00 AM -->
+<script>
+(()=>{const B=document.getElementById('flipBook');if(!B)return;const OPEN=new Date('2027-01-01T00:00:00+05:30').getTime();
+if(Date.now()>=OPEN)return;
+const parts=[B.querySelector('.fb'),B.querySelector('.fbn')];parts.forEach(e=>e.style.display='none');
+const L=document.createElement('div');L.style.cssText='padding:50px 16px;color:#f4f0ec';
+L.innerHTML='<div style="font-size:3.5rem">🔒</div><p>12 manikk thurakkum 💗</p><p style="font-size:2.2rem;color:#cfa670;font-variant-numeric:tabular-nums"></p>';B.append(L);
+const t=L.lastChild,z=n=>String(n).padStart(2,'0');
+(function tick(){const d=OPEN-Date.now();if(d<=0){L.remove();parts.forEach(e=>e.style.display='');return}
+t.textContent=z(Math.floor(d/36e5))+' : '+z(Math.floor(d/6e4)%60)+' : '+z(Math.floor(d/1e3)%60);setTimeout(tick,500)})()})();
+</script>
 </body>
 </html>
